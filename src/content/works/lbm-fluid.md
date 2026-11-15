@@ -1,5 +1,5 @@
 ---
-draft: false
+draft: true
 title: 格子ボルツマン法で見る、流れと渦
 description: 参考実装を土台に、格子ボルツマン法を学ぶPythonの実験。弧状の障害物を置き、周囲に生まれる流れと渦度を可視化しました。
 order: 27

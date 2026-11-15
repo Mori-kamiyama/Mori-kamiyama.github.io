@@ -1,5 +1,5 @@
 ---
-draft: false
+draft: true
 title: ブラウザで触る、音の実験
 description: 音階や波形を変え、ボタンとキーボードから音を鳴らすWeb Audioの試作。画面上の操作と、耳で感じる変化をつなぐ実験です。
 order: 29

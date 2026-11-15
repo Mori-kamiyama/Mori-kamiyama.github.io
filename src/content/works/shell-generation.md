@@ -1,5 +1,5 @@
 ---
-draft: false
+draft: true
 title: 数式からつくる貝殻
 description: 貝殻の巻き方や広がりをパラメータで扱う形態模倣の実験。Raupモデルや指数螺旋の表現を手がかりに、Pythonで立体のメッシュを生成しました。
 order: 9

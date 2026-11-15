@@ -1,5 +1,5 @@
 ---
-draft: false
+draft: true
 title: Qquick — 開いているページをQRに
 description: 今見ているページを、すぐに別の端末へ。URLとページ名を取り込み、QRコードの表示とPNG保存ができるFirefox拡張です。
 order: 28

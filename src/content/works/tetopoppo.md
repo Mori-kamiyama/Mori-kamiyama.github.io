@@ -1,5 +1,5 @@
 ---
-draft: false
+draft: true
 title: Tetopoppo — プレイを振り返るリプレイツール
 description: 落ち物パズルのリプレイファイルを読み、盤面・タイムライン・統計を並べるツール。フレームを行き来しながらプレイを振り返る体験を試作しました。
 order: 25

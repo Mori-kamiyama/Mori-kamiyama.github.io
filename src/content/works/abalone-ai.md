@@ -1,5 +1,5 @@
 ---
-draft: false
+draft: true
 title: Abalone AI — 盤面を読み、次の一手を探す
 description: ボードゲームAbaloneのルール、探索、ニューラルネットワークによる局面評価を実装。Pythonの対戦画面とRustの探索処理を組み合わせた制作です。
 order: 17

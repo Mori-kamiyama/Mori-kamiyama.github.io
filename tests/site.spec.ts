@@ -77,9 +77,9 @@ test('faded previews keep a visible route to complete content', async ({ page })
   await page.keyboard.press('Tab');
   await preview.getByRole('link').first().focus();
   await expect(preview).toHaveCSS('max-height', 'none');
-  await preview.getByRole('link', { name: 'タスク処理支援LINE Botの詳細を見る' }).focus();
+  await preview.getByRole('link').last().focus();
   expect(await preview.evaluate(el => getComputedStyle(el).maxHeight)).toBe('none');
-  await expect(preview.getByRole('link', { name: 'タスク処理支援LINE Botの詳細を見る' })).toBeInViewport();
+  await expect(preview.getByRole('link').last()).toBeInViewport();
   await page.getByRole('link', { name: 'すべての作品を見る', exact: true }).click();
   await expect(page).toHaveURL(/\/works\/$/);
   await expect(page.locator('.work-card:visible')).toHaveCount(workRoutes.length);
@@ -124,7 +124,7 @@ test('all pages render, local assets load, and metadata is complete', async ({ p
 test('category filters show matching works and can reset', async ({ page }) => {
   await page.goto('/works/');
   await expect(page.locator('.work-card:visible')).toHaveCount(workRoutes.length);
-  for (const category of ['Program','Design','Management']) {
+  for (const category of ['Program','Design','Research']) {
     await page.getByRole('button',{name:category,exact:true}).click();
     await expect(page.getByRole('button',{name:category,exact:true})).toHaveAttribute('aria-pressed','true');
     const visible = page.locator('.work-card:visible');

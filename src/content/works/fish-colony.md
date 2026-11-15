@@ -1,5 +1,5 @@
 ---
-draft: false
+draft: true
 title: Fish Colony — 小さなルールから生まれる群れ
 description: 集まる、向きをそろえる、近づきすぎたら離れる。100匹の魚に局所的なルールを与え、群れの動きを可視化するRustの実験です。
 order: 21

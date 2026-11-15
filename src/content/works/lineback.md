@@ -1,5 +1,5 @@
 ---
-draft: false
+draft: true
 title: Lineback — 返信を考えるための補助アプリ
 description: Androidの会話画面から文字を読み取り、返信候補を提案する試作。別のアプリを開き直す手間を減らし、候補の確認とコピーまでをつなぎました。
 order: 24
