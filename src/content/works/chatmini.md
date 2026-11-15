@@ -1,5 +1,5 @@
 ---
-draft: false
+draft: true
 title: Chatmini — 端末の中で動くAIチャット
 description: Android上で言語モデルを動かすチャットアプリ。文字・画像・音声のやり取りと、会話の履歴や記憶を扱う体験を試作しています。
 year: 2026

@@ -227,6 +227,13 @@ main:focus { outline: none; }
 .blog-detail .prose h6::before { content: "###### " / ""; }
 .blog-detail :is(h1,h2,h3,h4,h5,h6)::before,.recommended article :is(h3,h4)::before,.blog-notes h3::before { font-family: ui-monospace, monospace; white-space: pre; }
 .blog-detail > .text-link { margin-top: 60px; }
+.work-detail .prose h2::before { content: "## " / ""; }
+.work-detail .prose h3::before { content: "### " / ""; }
+.work-detail .prose h4::before { content: "#### " / ""; }
+.work-detail .prose :is(h2,h3,h4)::before { font-family: ui-monospace, monospace; white-space: pre; }
+.work-detail .prose img { width: auto; max-width: 100%; max-height: 560px; object-fit: contain; }
+.prose p:has(> img) + p:has(> em:only-child) { margin-top: 10px; color: var(--muted); font-size: 12px; line-height: 1.8; text-align: center; }
+.prose p:has(> img) + p > em:only-child { font-style: normal; }
 .not-found { padding-block: 60px 120px; }
 .error-number { font-size: 100px; font-weight: 500; letter-spacing: -.05em; }
 .not-found h1 { font-size: 28px; }

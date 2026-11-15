@@ -1,5 +1,5 @@
 ---
-draft: false
+draft: true
 title: 技術は思考を拡張するのか、奪うのか
 description: 「読むことを支援するAI」を題材に、便利さと理解の錯覚、原文や複数の視点を残す設計を考えた論考・スライド制作です。
 order: 11

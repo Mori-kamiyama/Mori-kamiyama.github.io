@@ -1,5 +1,5 @@
 ---
-draft: false
+draft: true
 title: 自作Slidevテーマ — 発表のためのレイアウト
 description: タイトル、導入、写真、注意喚起など、発表の役割に合わせた8種類のレイアウト。Markdownで書きながら見せ方を選べる、自作のスライドテーマです。
 order: 4
