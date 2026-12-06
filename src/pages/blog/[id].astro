@@ -8,7 +8,7 @@ interface Props { post: CollectionEntry<'blog'>; }
 const { post } = Astro.props;
 const { Content } = await render(post);
 ---
-<Base title={post.data.title} description={post.data.description} article image={post.data.cover ?? `/og/blog/${post.id}.png`} imageAlt={post.data.cover ? post.data.coverAlt : `#${post.data.title} — 森川結太 / Blog`}><div class="container detail-page">
+<Base title={post.data.title} description={post.data.description} article image={`/og/blog/${post.id}.png`} imageAlt={post.data.cover ? post.data.coverAlt : `#${post.data.title} — 森川結太 / Blog`}><div class="container detail-page">
   <nav class="breadcrumb" aria-label="パンくず"><a href="/blog/">Blog</a><span aria-hidden="true">&gt;</span><span aria-current="page">{post.data.title}</span></nav>
   {post.data.draft && <p class="draft-notice">下書き — ローカルでの確認用です。公開サイトには表示されません。</p>}
   <article class="blog-detail">

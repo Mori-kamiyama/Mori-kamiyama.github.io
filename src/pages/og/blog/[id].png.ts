@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 
 export async function getStaticPaths() {
   return (await getPosts()).map(post => ({
-    params: { id: post.id }, props: { title: post.data.ogTitle ?? post.data.title },
+    params: { id: post.id }, props: { cover: post.data.cover, title: post.data.ogTitle ?? post.data.title },
   }));
 }
 
@@ -13,6 +13,10 @@ const escape = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '
 const fonts = resolve('src/assets/og-fonts');
 
 export const GET: APIRoute = async ({ props }) => {
+  if (props.cover) {
+    const cover = await sharp(resolve('public', '.' + props.cover)).resize(1200, 630).png().toBuffer();
+    return new Response(new Uint8Array(cover), { headers: { 'Content-Type': 'image/png' } });
+  }
   const textLayer = async (text: string, font: string, file: string, size: number, width?: number) =>
     sharp({ text: {
       text: `<span foreground="#111111" letter_spacing="${Math.round((font === 'Figtree' ? -0.04 : width ? -0.035 : 0) * size * 1024)}">${escape(text)}</span>`,
