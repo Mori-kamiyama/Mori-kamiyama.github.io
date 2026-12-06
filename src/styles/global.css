@@ -217,6 +217,7 @@ main:focus { outline: none; }
 .external-reading { display: flex; justify-content: space-between; gap: 20px; font-size: 14px; padding: 24px 0; border-top: 1px solid var(--soft-rule); border-bottom: 1px solid var(--soft-rule); margin-top: 80px; }
 .external-reading > span:last-of-type:not(.sr-only) { white-space: nowrap; }
 .blog-detail { max-width: 760px; margin: 0 auto 60px; }
+.blog-detail .prose li img { margin-block: 26px; }
 .blog-cover { display: block; width: 100%; height: auto; margin-bottom: 24px; }
 .blog-detail > time { color: var(--muted); font-size: 14px; }
 .blog-detail > h1 { font-size: clamp(28px,3vw,44px); line-height: 1.6; margin-top: 16px; }
