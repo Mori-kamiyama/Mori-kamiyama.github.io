@@ -27,6 +27,8 @@ const blog = defineCollection({
     date: z.preprocess(value => value === '' || value === null ? undefined : value, z.coerce.date().optional()),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
+    cover: z.string().optional(),
+    coverAlt: z.string().default(''),
     ogTitle: z.preprocess(value => value === '' || value === null ? undefined : value, z.string().optional()),
   }),
 });
