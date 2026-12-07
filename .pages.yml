@@ -155,6 +155,17 @@ content:
         label: Homeのおすすめに表示
         type: boolean
         default: false
+      - name: emphasisStyle
+        label: 本文の強調
+        type: select
+        default: pencil
+        options:
+          values:
+            - { value: plain, label: 普通の太字 }
+            - { value: lavender, label: マーカー・薄紫 }
+            - { value: amber, label: マーカー・山吹 }
+            - { value: mint, label: マーカー・ミント }
+            - { value: pencil, label: 鉛筆の下線 }
       - name: ogTitle
         label: SNS画像用のタイトル（任意）
         type: text

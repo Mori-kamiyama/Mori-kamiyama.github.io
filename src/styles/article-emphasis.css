@@ -1,0 +1,20 @@
+:is(.blog-detail, #visual-editor):is([data-emphasis=pencil], [data-emphasis=lavender], [data-emphasis=amber], [data-emphasis=mint]) { --material-weight: 500; }
+:is(.blog-detail, #visual-editor)[data-emphasis] :is(.prose, .ProseMirror) strong {
+  font-weight: var(--emphasis-weight, var(--material-weight, 700));
+}
+:is(.blog-detail, #visual-editor):is([data-emphasis=lavender], [data-emphasis=amber], [data-emphasis=mint]) :is(.prose, .ProseMirror) strong {
+  border-image: var(--ink-stroke) 0 32 fill / 0 .28em / .04em .06em stretch;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+:is(.blog-detail, #visual-editor)[data-emphasis=pencil] :is(.prose, .ProseMirror) strong {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  border-inline: .115em solid transparent;
+  margin-inline: -.115em;
+  padding-bottom: .1em;
+  background:
+    var(--graphite-start, url('../assets/typography/graphite-start.png')) left bottom / .115em 1em no-repeat border-box,
+    var(--graphite-end, url('../assets/typography/graphite-end.png')) right bottom / .115em 1em no-repeat border-box,
+    var(--material-stroke, url('../assets/typography/graphite.png')) left bottom / 8em 1em round no-repeat padding-box;
+}

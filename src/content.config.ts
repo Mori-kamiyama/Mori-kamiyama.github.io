@@ -25,6 +25,7 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.preprocess(value => value === '' || value === null ? undefined : value, z.coerce.date().optional()),
+    emphasisStyle: z.enum(['plain', 'lavender', 'amber', 'mint', 'pencil']).default('pencil'),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
     cover: z.string().optional(),

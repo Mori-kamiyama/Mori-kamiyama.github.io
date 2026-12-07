@@ -31,7 +31,8 @@ export async function prepare(form) {
   if (meta.featured !== undefined && typeof meta.featured !== 'boolean') fail(400, 'featured must be boolean');
   if (meta.draft !== undefined && typeof meta.draft !== 'boolean') fail(400, 'draft must be boolean');
   if (meta.ogTitle !== undefined && typeof meta.ogTitle !== 'string') fail(400, 'ogTitle must be text');
-  for (const k of Object.keys(meta)) if (!['title','description','date','featured','ogTitle','draft'].includes(k)) fail(400, `Unknown frontmatter field: ${k}`);
+  if (meta.emphasisStyle !== undefined && !['plain', 'lavender', 'amber', 'mint', 'pencil'].includes(meta.emphasisStyle)) fail(400, 'Unknown emphasis style');
+  for (const k of Object.keys(meta)) if (!['title','description','date','featured','ogTitle','draft','emphasisStyle'].includes(k)) fail(400, `Unknown frontmatter field: ${k}`);
   let body = match[2];
   const images = form.getAll('images');
   if (images.length > 20) fail(400, 'Maximum 20 images');

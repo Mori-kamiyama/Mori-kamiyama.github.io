@@ -1,12 +1,18 @@
 ---
+import '@fontsource/noto-sans-jp/600.css';
 import 'palt-typesetting/dist/typesetter.css';
 import { renderBlogTypography } from '../lib/blog-typography';
 import TypographyControls from './TypographyControls.astro';
+import '../styles/article-emphasis.css';
+import { isMarkerColour, type MarkerColour } from '../lib/marker-ink';
+interface Props { emphasisStyle: 'pencil' | 'plain' | MarkerColour }
+const colour = Astro.props.emphasisStyle;
 const source = await Astro.slots.render('default');
 ---
 {import.meta.env.DEV && <TypographyControls source={source} />}
-<Fragment set:html={renderBlogTypography(source)} />
+<Fragment set:html={renderBlogTypography(source, undefined, Astro.url.pathname, import.meta.env.DEV || isMarkerColour(colour), isMarkerColour(colour) ? colour : undefined)} />
 <style is:global>
+  .blog-detail :is(h1,h2,h3,h4,h5,h6) { font-weight: var(--preview-heading-weight, 600); }
   .blog-detail .typesetting-wrapper, .blog-detail .prose a {
     font-feature-settings: "palt";
     letter-spacing: var(--bodyTracking);

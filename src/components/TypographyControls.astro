@@ -1,4 +1,5 @@
 ---
+import { inkDefaults } from '../lib/marker-ink';
 import { defaults } from '../lib/blog-typography';
 interface Props { source: string }
 const ranges = [
@@ -16,6 +17,80 @@ const switches = [
 <details id="type-controls">
   <summary>組版を調整</summary>
   <form>
+    <label>記事タイトルの意匠
+      <select name="headline">
+        <option value="stroke" selected>朱の筆跡</option>
+        <option value="plain">装飾なし</option>
+      </select>
+    </label>
+    <label>小見出し（H2）の画材
+      <select name="subheading">
+        <option value="watercolour">水彩・淡い藍</option>
+        <option value="pastel">ワックスパステル・青緑</option>
+        <option value="plain">装飾なし</option>
+      </select>
+    </label>
+    <label>見出しのウェイト
+      <select name="headingWeight">
+        <option value="500">500</option>
+        <option value="600" selected>600</option>
+        <option value="700">700</option>
+      </select>
+    </label>
+    <label>本文の強調
+      <select name="emphasis">
+        <option value="lavender">マーカー・薄紫</option>
+        <option value="amber">マーカー・山吹</option>
+        <option value="mint">マーカー・ミント</option>
+        <option value="pastel">ワックスパステル・青緑</option>
+        <option value="watercolour">水彩・淡い藍</option>
+        <option value="pencil" selected>鉛筆の下線</option>
+        <option value="marker">山吹色の蛍光ペン</option>
+        <option value="plain">装飾なし</option>
+        <option value="color">深い青緑</option>
+        <option value="line">青緑の下線</option>
+        <option value="reverse">墨色の白抜き</option>
+      </select>
+    </label>
+    <label>強調文字の太さ
+      <select name="emphasisWeight">
+        <option value="auto" selected>画材に合わせる</option>
+        <option value="500">ミディアム（500）</option>
+        <option value="400">レギュラー（400）</option>
+        <option value="700">太字（700）</option>
+      </select>
+    </label>
+    <label for="strokeWave">筆跡の上下の揺れ<output for="strokeWave">0%</output>
+      <input id="strokeWave" name="strokeWave" type="range" min="0" max="100" step="1" value="0" />
+    </label>
+    {(['pencil', 'marker'] as const).map(kind => (
+      <fieldset data-material={kind} hidden={kind !== 'pencil'}>
+        <legend>{kind === 'pencil' ? '鉛筆' : 'マーカー'}の質感</legend>
+        <label>色 <input type="color" name={kind + 'Colour'} value={kind === 'pencil' ? '#34302d' : '#f7c028'} /></label>
+        {[
+          ['Width', kind === 'pencil' ? '芯の接触幅（100% = 0.1em）' : '太さ', kind === 'pencil' ? 100 : 40, kind === 'pencil' ? 210 : 125, 100],
+          ['Dry', 'かすれ', 0, 100, kind === 'pencil' ? 50 : 12],
+          ...(kind === 'marker' ? [['Pool', '液だまり', 0, 100, 40]] : []),
+        ].map(([key, label, min, max, initial]) => (
+          <label for={kind + key}>{label}<output for={kind + key}>{initial}%</output>
+            <input id={kind + key} name={kind + key} type="range" min={min} max={max} value={initial} />
+          </label>
+        ))}
+      </fieldset>
+    ))}
+    <fieldset data-material="lavender" hidden>
+      <legend>ソフトマーカーのインク</legend>
+      {([
+        ['startPool', '始点の液だまり'],
+        ['endPool', '止めた終点の液だまり'],
+        ['rimPool', '縁の液だまり'],
+        ['dryChance', '終点がかすれる確率'],
+      ] as const).map(([key, label]) => (
+        <label for={key}>{label}<output for={key}>{inkDefaults[key]}%</output>
+          <input id={key} name={key} type="range" min="0" max={key === 'dryChance' ? 100 : 200} value={inkDefaults[key]} />
+        </label>
+      ))}
+    </fieldset>
     {ranges.map(([key, label, min, max, step]) => <label for={key}>{label}<output for={key}>{defaults[key]}em</output><input id={key} name={key} type="range" {min} {max} {step} value={defaults[key]} /></label>)}
     {switches.map(([key, label]) => <label><input name={key} type="checkbox" checked={defaults[key]} /> {label}</label>)}
     <button type="reset">初期値に戻す</button>
@@ -24,9 +99,58 @@ const switches = [
 <template id="type-source" set:html={Astro.props.source}></template>
 <script is:inline type="module" src="/src/lib/typography-preview.ts"></script>
 <style>
-  details { position: fixed; z-index: 20; top: 5rem; right: 1rem; max-height: 80vh; overflow: auto; padding: .6rem .9rem; border: 1px solid #ccc; background: white; color: #222; font: 14px/1.6 system-ui, sans-serif; border-radius: .5rem; }
+  details { position: fixed; z-index: 20; top: 5rem; right: 1rem; max-height: calc(100dvh - 10rem); overflow: auto; padding: .6rem .9rem; border: 1px solid #ccc; background: white; color: #222; font: 14px/1.6 system-ui, sans-serif; border-radius: .5rem; }
   summary, button { cursor: pointer; }
   form { display: grid; gap: .5rem; margin-top: .8rem; }
+  fieldset { margin: 0; padding: .3rem .6rem; border: 1px solid #ccc; }
+  fieldset label { display: block; }
   output { float: right; margin-left: 1rem; font-variant-numeric: tabular-nums; }
   input[type=range] { display: block; width: 100%; }
+  select { display: block; width: 100%; color: inherit; font: inherit; }
+</style>
+<style is:global>
+
+  .blog-detail[data-headline=stroke] > h1 {
+    position: relative;
+    isolation: isolate;
+  }
+  .blog-detail[data-headline=stroke] > h1::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: 0;
+    background: var(--wave-headline-stroke, url('../assets/typography/headline-stroke.png')) no-repeat left .15em / auto 1.35em;
+    opacity: .50;
+  }
+  .blog-detail[data-subheading=watercolour] .prose h2,
+  .blog-detail[data-subheading=pastel] .prose h2 { width: fit-content; max-width: 100%; }
+  .blog-detail[data-subheading=watercolour] .prose h2,
+  .blog-detail[data-emphasis=watercolour] .prose strong {
+    --paint: var(--wave-watercolour, url('../assets/typography/watercolour.png'));
+  }
+  .blog-detail[data-subheading=pastel] .prose h2,
+  .blog-detail[data-emphasis=pastel] .prose strong {
+    --paint: var(--wave-pastel, url('../assets/typography/pastel.png'));
+  }
+  .blog-detail:is([data-subheading=watercolour], [data-subheading=pastel]) .prose h2,
+  .blog-detail:is([data-emphasis=watercolour], [data-emphasis=pastel]) .prose strong {
+    border-image: var(--paint) 0 28 fill / 0 .32em / 0 round stretch;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  .blog-detail[data-emphasis=color] .prose strong { color: #235c58; }
+  .blog-detail[data-emphasis=marker] .prose strong {
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    border-image-slice: 0 28 fill;
+    border-image-width: 0 .34em;
+    border-image-repeat: round stretch;
+  }
+  .blog-detail[data-emphasis=marker] .prose strong {
+    border-image-source: var(--material-stroke, url('../assets/typography/highlighter.png'));
+    border-image-outset: 0 .07em;
+  }
+  .blog-detail[data-emphasis=line] .prose strong { text-decoration: underline #44847b .12em; text-underline-offset: .22em; }
+  .blog-detail[data-emphasis=reverse] .prose strong { color: #fff; background: #282828; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 </style>
