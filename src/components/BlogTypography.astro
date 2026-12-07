@@ -11,7 +11,13 @@ const japanese = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
 function typeset(parent: DefaultTreeAdapterTypes.ParentNode, setter: Typesetter) {
   parent.childNodes = parent.childNodes.flatMap(node => {
     if ('tagName' in node && node.namespaceURI === 'http://www.w3.org/1999/xhtml' && !protectedTags.has(node.tagName)) {
-      typeset(node, /^h[1-6]$/.test(node.tagName) ? heading : setter);
+      const isHeading = /^h[1-6]$/.test(node.tagName);
+      const label = node.childNodes.length === 1 ? node.childNodes[0] : undefined;
+      if (isHeading && label && 'value' in label && japanese.test(label.value) && !node.attrs.some(attr => attr.name === 'aria-label')) {
+        // Keep the original accessible name across decorative word breaks.
+        node.attrs.push({ name: 'aria-label', value: label.value });
+      }
+      typeset(node, isHeading ? heading : setter);
     }
     if (node.nodeName !== '#text' || !('value' in node) || !japanese.test(node.value)) return [node];
     // Keep literal HTML delimiters as text when passing prose to the HTML-based typesetter.
