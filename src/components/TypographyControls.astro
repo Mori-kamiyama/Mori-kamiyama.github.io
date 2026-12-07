@@ -1,0 +1,32 @@
+---
+import { defaults } from '../lib/blog-typography';
+interface Props { source: string }
+const ranges = [
+  ['bodyTracking', '本文の字間', -0.03, 0.12, 0.005],
+  ['headingTracking', '見出しの字間', -0.03, 0.12, 0.005],
+  ['thinSpace', '和欧間のアキ', 0, 0.5, 0.025],
+] as const;
+const switches = [
+  ['bodyBreak', '本文を語単位で折り返す'],
+  ['headingBreak', '見出しを語単位で折り返す'],
+  ['insertThinSpaces', '和欧間にアキを入れる'],
+  ['noSpaceBetweenNoBreaks', '連続するダッシュなどを詰める'],
+] as const;
+---
+<details id="type-controls">
+  <summary>組版を調整</summary>
+  <form>
+    {ranges.map(([key, label, min, max, step]) => <label for={key}>{label}<output for={key}>{defaults[key]}em</output><input id={key} name={key} type="range" {min} {max} {step} value={defaults[key]} /></label>)}
+    {switches.map(([key, label]) => <label><input name={key} type="checkbox" checked={defaults[key]} /> {label}</label>)}
+    <button type="reset">初期値に戻す</button>
+  </form>
+</details>
+<template id="type-source" set:html={Astro.props.source}></template>
+<script is:inline type="module" src="/src/lib/typography-preview.ts"></script>
+<style>
+  details { position: fixed; z-index: 20; top: 5rem; right: 1rem; max-height: 80vh; overflow: auto; padding: .6rem .9rem; border: 1px solid #ccc; background: white; color: #222; font: 14px/1.6 system-ui, sans-serif; border-radius: .5rem; }
+  summary, button { cursor: pointer; }
+  form { display: grid; gap: .5rem; margin-top: .8rem; }
+  output { float: right; margin-left: 1rem; font-variant-numeric: tabular-nums; }
+  input[type=range] { display: block; width: 100%; }
+</style>

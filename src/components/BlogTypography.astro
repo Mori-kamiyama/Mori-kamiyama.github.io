@@ -1,47 +1,20 @@
 ---
-import Typesetter from 'palt-typesetting';
 import 'palt-typesetting/dist/typesetter.css';
-import { parseFragment, serialize, type DefaultTreeAdapterTypes } from 'parse5';
-
-const body = new Typesetter({ useWordBreak: false, wrapLatin: false });
-const heading = new Typesetter({ wrapLatin: false });
-const protectedTags = new Set(['pre', 'code', 'kbd', 'samp', 'script', 'style', 'textarea', 'ruby', 'template']);
-const japanese = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
-
-function typeset(parent: DefaultTreeAdapterTypes.ParentNode, setter: Typesetter) {
-  parent.childNodes = parent.childNodes.flatMap(node => {
-    if ('tagName' in node && node.namespaceURI === 'http://www.w3.org/1999/xhtml' && !protectedTags.has(node.tagName)) {
-      const isHeading = /^h[1-6]$/.test(node.tagName);
-      const label = node.childNodes.length === 1 ? node.childNodes[0] : undefined;
-      if (isHeading && label && 'value' in label && japanese.test(label.value) && !node.attrs.some(attr => attr.name === 'aria-label')) {
-        // Keep the original accessible name across decorative word breaks.
-        node.attrs.push({ name: 'aria-label', value: label.value });
-      }
-      typeset(node, isHeading ? heading : setter);
-    }
-    if (node.nodeName !== '#text' || !('value' in node) || !japanese.test(node.value)) return [node];
-    // Keep literal HTML delimiters as text when passing prose to the HTML-based typesetter.
-    return node.value.split(/([<&])/).flatMap(part => {
-      if (!japanese.test(part)) return [{ ...node, value: part }];
-      return parseFragment(setter.render(part)).childNodes;
-    });
-  });
-}
-
-const fragment = parseFragment(await Astro.slots.render('default'));
-typeset(fragment, body);
+import { renderBlogTypography } from '../lib/blog-typography';
+import TypographyControls from './TypographyControls.astro';
+const source = await Astro.slots.render('default');
 ---
-<Fragment set:html={serialize(fragment)} />
-
+{import.meta.env.DEV && <TypographyControls source={source} />}
+<Fragment set:html={renderBlogTypography(source)} />
 <style is:global>
-  .blog-detail .typesetting-wrapper {
+  .blog-detail .typesetting-wrapper, .blog-detail .prose a {
     font-feature-settings: "palt";
-    letter-spacing: 0.035em;
+    letter-spacing: var(--bodyTracking);
     overflow-wrap: anywhere;
     text-autospace: no-autospace;
   }
 
-  .blog-detail .typesetting-word-break {
-    letter-spacing: 0.02em;
+  .blog-detail :is(h1,h2,h3,h4,h5,h6) :is(.typesetting-wrapper, a:any-link) {
+    letter-spacing: var(--headingTracking);
   }
 </style>
