@@ -23,4 +23,15 @@ const source = await Astro.slots.render('default');
   .blog-detail :is(h1,h2,h3,h4,h5,h6) :is(.typesetting-wrapper, a:any-link) {
     letter-spacing: var(--headingTracking);
   }
+
+  @supports (text-autospace: normal) {
+    .blog-detail[data-native-spacing] :is(.typesetting-wrapper, .prose a) {
+      text-autospace: normal;
+    }
+
+    /* Generated spaces interrupt the selection highlight between text runs. */
+    .blog-detail[data-native-spacing] .typesetting-thin-space {
+      display: none;
+    }
+  }
 </style>

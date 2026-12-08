@@ -77,6 +77,20 @@ test('blog articles link to Home and offer RSS in the author card', async ({ pag
   await expect(page.getByRole('link', { name: /ページの先頭へ/ })).toHaveCount(0);
 });
 
+test('article selection preserves mixed Japanese and Latin text', async ({ page }) => {
+  await page.goto('/blog/chiteki-dopagaki/');
+  const paragraph = page.locator('.prose p').filter({ hasText: 'KMC ADVENT 2026' }).first();
+  if (await page.evaluate(() => CSS.supports('text-autospace', 'normal'))) {
+    await expect(paragraph.locator('.typesetting-thin-space').first()).toHaveCSS('display', 'none');
+  }
+  const selected = await paragraph.evaluate(node => {
+    const selection = window.getSelection()!;
+    selection.selectAllChildren(node);
+    return selection.toString();
+  });
+  expect(selected).toContain('KMC ADVENT 2026のadvent calenderの7日目');
+});
+
 test('skills motion can stop and resume, and reduced motion stays readable', async ({ page }) => {
   await page.goto('/');
   const tracks = page.locator('.marquee-track');

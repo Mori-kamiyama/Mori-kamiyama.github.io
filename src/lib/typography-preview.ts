@@ -28,6 +28,8 @@ function update(regenerate: boolean) {
   for (const key of ['bodyBreak', 'headingBreak', 'insertThinSpaces', 'noSpaceBetweenNoBreaks'] as const) {
     settings[key] = (form.elements.namedItem(key) as HTMLInputElement).checked;
   }
+  // Keep the adjustable space width available when previewing a custom value.
+  article.toggleAttribute('data-native-spacing', settings.insertThinSpaces && settings.thinSpace === defaults.thinSpace);
   article.style.setProperty('--bodyTracking', settings.bodyTracking + 'em');
   article.style.setProperty('--headingTracking', settings.headingTracking + 'em');
   if (regenerate) {
