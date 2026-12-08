@@ -201,7 +201,7 @@ main:focus { outline: none; }
 .text-link { display: inline-block; border-bottom: 1px solid var(--ink); padding: 6px 0; font-size: 15px; }
 .text-link:hover { color: var(--muted); }
 .blog-index { min-height: 620px; }
-.blog-introduction { font-size: clamp(19px,2vw,28px); line-height: 1.8; margin-bottom: 16px; }
+.blog-introduction { font-size: clamp(19px,2vw,28px); line-height: 1.8; }
 .blog-notes { max-width: 880px; margin-top: 76px; }
 .blog-notes h2 { font-size: clamp(28px,3.2vw,48px); margin-bottom: 40px; }
 .blog-notes article { border-top: 1px solid var(--rule); padding-top: 30px; }
