@@ -1,7 +1,25 @@
 import rss from '@astrojs/rss';
 import { getPosts } from '../lib/content';
 import type { APIContext } from 'astro';
+
 export async function GET(context: APIContext) {
-  const posts = (await getPosts()).filter(p=>p.data.date);
-  return rss({ title:'森川結太のBlog', description:'つくることと学ぶことの記録。', site:context.site!, items:posts.map(p=>({title:p.data.title,description:p.data.description,pubDate:p.data.date!,link:`/blog/${p.id}/`})), customData:'<language>ja</language>' });
+  const items = (await getPosts()).flatMap(({ id, data }) => {
+    if (data.draft || !data.date) return [];
+
+    return [{
+      title: data.title,
+      description: data.description,
+      pubDate: data.date,
+      link: `/blog/${id}/`,
+    }];
+  });
+  items.sort((a, b) => b.pubDate.getTime() - a.pubDate.getTime());
+
+  return rss({
+    title: '森川結太のBlog',
+    description: 'つくることと学ぶことの記録。',
+    site: new URL('/blog/', context.site),
+    items,
+    customData: '<language>ja</language>',
+  });
 }

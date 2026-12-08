@@ -3,7 +3,7 @@ import { navigation } from '../data/site';
 const path = Astro.url.pathname;
 ---
 <a class="skip-link" href="#main">本文へ移動</a>
-<div class="masthead" aria-hidden="true"><span>&lt;Portfolio/&gt;</span></div>
+<div class="masthead"><a class="wordmark" href="/" aria-label="森川結太のポートフォリオ Home">&lt;Portfolio/&gt;</a></div>
 <header class="site-header" id="site-header">
   <nav class="desktop-nav" aria-label="メインナビゲーション">
     {navigation.slice(0, 2).map(item => <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>)}

@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import { site, socials } from '../data/site';
+import RssButton from './RssButton.astro';
+
+const { data: profile } = (await getEntry('pages', 'profile'))!;
+---
+
+<section class="author-card" aria-labelledby="blog-author-name">
+  <Image src={profile.portrait} alt={profile.portraitAlt} width={160} height={160} fit="cover" format="webp" />
+  <div>
+    <h2 id="blog-author-name">{site.name}</h2>
+    <p>神山まるごと高専で、エンジニアリングとデザインを学んでいます。</p>
+    <div class="author-links">
+      {socials.map(({ label, href }) => <a href={href}>{label}</a>)}
+      <RssButton />
+    </div>
+  </div>
+</section>
+
+<style>
+  .author-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(12px, 3vw, 20px);
+    margin-top: clamp(44px, 7vw, 72px);
+    padding: clamp(14px, 3vw, 28px);
+    border: 1px solid var(--soft-rule);
+    background: var(--wash);
+  }
+
+  .author-card img {
+    width: clamp(52px, 11vw, 80px);
+    border-radius: 50%;
+  }
+
+  h2 { font-size: 20px; }
+  p { margin-top: 6px; color: var(--muted); font-size: 14px; }
+
+  .author-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin-top: 12px;
+  }
+
+  .author-links > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 14px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

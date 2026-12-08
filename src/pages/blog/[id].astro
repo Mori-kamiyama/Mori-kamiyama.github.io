@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { defaults } from '../../lib/blog-typography';
+import BlogAuthorCard from '../../components/BlogAuthorCard.astro';
 import BlogTypography from '../../components/BlogTypography.astro';
 import { render } from 'astro:content';
 import { getPosts } from '../../lib/content';
@@ -15,5 +16,12 @@ const { Content } = await render(post);
   {post.data.draft && <p class="draft-notice">下書き — ローカルでの確認用です。公開サイトには表示されません。</p>}
   <article class="blog-detail" data-emphasis={post.data.emphasisStyle} style={{ "--bodyTracking": defaults.bodyTracking + "em", "--headingTracking": defaults.headingTracking + "em" }}>
     {post.data.cover && <img class="blog-cover" src={post.data.cover} alt={post.data.coverAlt} width="1200" height="630" />}
-    {post.data.date&&<time datetime={post.data.date.toISOString()}>{post.data.date.toLocaleDateString('ja-JP',{timeZone:'Asia/Tokyo'})}</time>}<BlogTypography emphasisStyle={post.data.emphasisStyle}><h1>{post.data.title}</h1><div class="prose"><Content /></div></BlogTypography><a class="text-link" href="/blog/">記事一覧に戻る</a></article>
+    {post.data.date&&<time datetime={post.data.date.toISOString()}>{post.data.date.toLocaleDateString('ja-JP',{timeZone:'Asia/Tokyo'})}</time>}
+    <BlogTypography emphasisStyle={post.data.emphasisStyle}>
+      <h1>{post.data.title}</h1>
+      <div class="prose"><Content /></div>
+    </BlogTypography>
+    <BlogAuthorCard />
+    <a class="text-link" href="/blog/">記事一覧に戻る</a>
+  </article>
 </div></Base>

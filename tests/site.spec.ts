@@ -44,6 +44,32 @@ test('each blog shares its own full-size PNG card on social networks', async ({ 
   }
 });
 
+test('blog articles link to Home and offer RSS in the author card', async ({ page, request }) => {
+  await page.goto('/blog/portfolio/');
+  const home = page.getByRole('link', { name: '森川結太のポートフォリオ Home' });
+  await expect(home).toBeInViewport();
+  await home.click();
+  await expect(page).toHaveURL('/');
+
+  await page.goto('/blog/portfolio/');
+  const author = page.getByRole('region', { name: '森川結太' });
+  await expect(author.getByRole('img', { name: /森川結太/ })).toBeVisible();
+  for (const name of ['GitHub', 'X', 'Zenn']) {
+    await expect(author.getByRole('link', { name, exact: true })).toHaveAttribute('href', /^https:\/\//);
+  }
+  const rss = author.getByRole('link', { name: 'RSSで購読' });
+  await expect(rss).toHaveAttribute('href', '/rss.xml');
+  expect((await request.get('/rss.xml')).ok()).toBe(true);
+  await expect(page.getByRole('link', { name: /ページの先頭へ/ })).toHaveCount(0);
+  await rss.focus();
+  await page.keyboard.press('Tab');
+  const articleIndex = page.getByRole('link', { name: '記事一覧に戻る' });
+  await expect(articleIndex).toBeFocused();
+  await articleIndex.press('Enter');
+  await expect(page).toHaveURL('/blog/');
+  await expect(page.getByRole('link', { name: 'RSSで購読' })).toHaveAttribute('href', '/rss.xml');
+});
+
 test('skills motion can stop and resume, and reduced motion stays readable', async ({ page }) => {
   await page.goto('/');
   const tracks = page.locator('.marquee-track');
