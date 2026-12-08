@@ -54,7 +54,7 @@ main:focus { outline: none; }
 .about-policy > p { font-size: 15px; line-height: 1.85; }
 .about-policy h3 { font-family: var(--japanese); font-size: clamp(25px,2.1vw,32px); line-height: 1.6; font-weight: 500; margin: 3px 0 10px; }
 .about-illustration { position: absolute; top: 40px; left: 6%; width: 88%; z-index: -1; }
-.about-description { align-self: flex-end; font-size: 15px; max-width: 425px; margin-top: 210px; background: rgb(255 255 255 / .82); padding: 8px 0 0 12px; }
+.about-description { align-self: flex-end; font-size: 15px; max-width: 425px; margin-top: 210px; padding: 8px 0 0 12px; }
 .arrow-link { display: flex; align-items: center; justify-content: flex-end; gap: 20px; width: fit-content; margin: 36px 0 0 auto; font-size: 14px; color: var(--muted); }
 .arrow-link img { width: 50px; height: 50px; transition: transform .2s; }
 .arrow-link:hover { color: var(--ink); }
@@ -281,7 +281,7 @@ main:focus { outline: none; }
   .about-policy > p { font-size: 13px; }
   .about-policy h3 { font-size: 27px; }
   .about-illustration { position: static; width: 100%; margin-top: 28px; }
-  .about-description { font-size: 13px; margin-top: 28px; padding: 0; background: transparent; }
+  .about-description { font-size: 13px; margin-top: 28px; padding: 0; }
   .arrow-link { margin-top: 32px; font-size: 13px; gap: 16px; }
   .skills-list { gap: 22px; }
   .skills-section .skills-list { justify-content: flex-start; }
