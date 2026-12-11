@@ -16,11 +16,11 @@
 <text x="603" y="86" font-size="11" fill="#171616">その他モデル（各公開報告値）</text>
 <rect x="36" y="106" width="308" height="430" rx="4" fill="#FFFFFF" stroke="#D6D2D0" stroke-width="1"/>
 <text x="48" y="128" font-size="12.2" font-weight="700" fill="#171616">A. VJRODa 縦書き活字（公式採点 CER ↓）</text>
-<text x="48" y="145" font-size="10.2" fill="#5E5B59">低いほど良い（Orono 78頁 / 他は記事 89頁）</text>
+<text x="48" y="145" font-size="10.2" fill="#5E5B59">低いほど良い（Orono 復元92頁 / 他は公表89頁）</text>
 <line x1="48" y1="154" x2="332" y2="154" stroke="#D6D2D0" stroke-width="0.7"/>
-<text x="154" y="186" text-anchor="end" font-size="10.5" font-weight="700" fill="#171616">Orono Tiny*</text>
-<rect x="162" y="174" width="20.5" height="16" rx="2" fill="#CC1111"/>
-<text class="num" x="188.5" y="186" font-size="10.5" font-weight="700" fill="#CC1111">3.03%</text>
+<text x="154" y="186" text-anchor="end" font-size="10.5" font-weight="700" fill="#171616">Orono Tiny</text>
+<rect x="162" y="174" width="35.7" height="16" rx="2" fill="#CC1111"/>
+<text class="num" x="203.7" y="186" font-size="10.5" font-weight="700" fill="#CC1111">5.26%</text>
 <text x="154" y="221" text-anchor="end" font-size="10.5" font-weight="500" fill="#5E5B59">gemini-3.5-flash</text>
 <rect x="162" y="209" width="38.4" height="16" rx="2" fill="#B5B0AC"/>
 <text class="num" x="206.4" y="221" font-size="10.5" font-weight="500" fill="#5E5B59">5.66%</text>
@@ -79,7 +79,7 @@
 <text x="484" y="466" text-anchor="end" font-size="10.5" font-weight="600" fill="#171616">YomiToku 0.16.2</text>
 <rect x="492" y="454" width="61.7" height="16" rx="2" fill="#2A7B6F"/>
 <text class="num" x="559.7" y="466" font-size="10.5" font-weight="600" fill="#2A7B6F">50.6</text>
-<text x="484" y="501" text-anchor="end" font-size="10.5" font-weight="700" fill="#171616">Orono Tiny*</text>
+<text x="484" y="501" text-anchor="end" font-size="10.5" font-weight="700" fill="#171616">Orono Tiny</text>
 <rect x="492" y="489" width="41.0" height="16" rx="2" fill="#CC1111"/>
 <text class="num" x="539.0" y="501" font-size="10.5" font-weight="700" fill="#CC1111">33.6</text>
 <rect x="696" y="106" width="308" height="430" rx="4" fill="#FFFFFF" stroke="#D6D2D0" stroke-width="1"/>
@@ -110,11 +110,11 @@
 <text x="814" y="431" text-anchor="end" font-size="10.5" font-weight="500" fill="#5E5B59">gpt-6-luna</text>
 <rect x="822" y="419" width="89.9" height="16" rx="2" fill="#B5B0AC"/>
 <text class="num" x="917.9" y="431" font-size="10.5" font-weight="500" fill="#5E5B59">0.737</text>
-<text x="814" y="466" text-anchor="end" font-size="10.5" font-weight="700" fill="#171616">Orono Tiny*</text>
-<rect x="822" y="454" width="69.1" height="16" rx="2" fill="#CC1111"/>
-<text class="num" x="897.1" y="466" font-size="10.5" font-weight="700" fill="#CC1111">0.566</text>
+<text x="814" y="466" text-anchor="end" font-size="10.5" font-weight="700" fill="#171616">Orono Tiny</text>
+<rect x="822" y="454" width="68.9" height="16" rx="2" fill="#CC1111"/>
+<text class="num" x="896.9" y="466" font-size="10.5" font-weight="700" fill="#CC1111">0.565</text>
 <text x="814" y="501" text-anchor="end" font-size="10.5" font-weight="500" fill="#5E5B59">sarashina2.2-ocr</text>
 <rect x="822" y="489" width="64.0" height="16" rx="2" fill="#B5B0AC"/>
 <text class="num" x="892.0" y="501" font-size="10.5" font-weight="500" fill="#5E5B59">0.524</text>
-<text x="36" y="572" font-size="10" fill="#5E5B59">出典: 各公開ベンチマーク報告（2026-12）および Orono 内部計測（* は旧候補計測; VJRODa は復元78頁 vs 公表89頁の参考比較）。</text>
+<text x="36" y="572" font-size="10" fill="#5E5B59">出典: 各公開ベンチマーク報告（2026-12）および Orono Tiny 0.1.0-rc.2 公式評価器実測（VJRODa は復元92頁 vs 公表89頁の参考比較）。</text>
 </svg>
