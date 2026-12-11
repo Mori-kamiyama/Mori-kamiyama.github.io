@@ -70,9 +70,7 @@ test('blog articles link to Home and offer RSS in the author card', async ({ pag
   await expect(articleIndex).toBeFocused();
   await articleIndex.press('Enter');
   await expect(page).toHaveURL('/blog/');
-  await expect(page.getByRole('main').locator('.blog-index > section').last()).toHaveAccessibleName('森川結太');
-  await expect(author.getByRole('img', { name: /森川結太/ })).toBeVisible();
-  await expect(author.locator('a svg')).toHaveCount(3);
+  await expect(page.getByRole('region', { name: '森川結太' })).toHaveCount(0);
   await expect(page.locator('a[href="/rss.xml"]')).toHaveCount(0);
   await expect(page.getByRole('link', { name: /ページの先頭へ/ })).toHaveCount(0);
 });
