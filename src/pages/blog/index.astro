@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getPosts } from '../../lib/content';
-import BlogAuthorCard from '../../components/BlogAuthorCard.astro';
 import BlogSuggestions from '../../components/BlogSuggestions.astro';
 const posts = await getPosts();
 const otherPosts = posts.filter(post => !post.data.featured);
@@ -11,5 +10,4 @@ const otherPosts = posts.filter(post => !post.data.featured);
   <p class="blog-introduction">つくったものの裏側と、<br />プログラミングについて考えたこと。</p>
   <BlogSuggestions />
   {otherPosts.length > 0 && <section class="blog-notes" aria-labelledby="notes-title"><h2 id="notes-title">考えたこと</h2>{otherPosts.map(post => <article><h3><a href={`/blog/${post.id}/`}>{post.data.title}{post.data.draft && '（下書き）'}<span aria-hidden="true"> ↗</span></a></h3><p>{post.data.description}</p></article>)}</section>}
-  <BlogAuthorCard />
 </div></Base>
