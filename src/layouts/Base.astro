@@ -34,5 +34,15 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'Person', name: site
     <meta name="twitter:title" content={pageTitle} /><meta name="twitter:description" content={description} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
-  <body><Header /><main id="main" tabindex="-1"><slot /></main><Footer /></body>
+  <body>
+    <Header /><main id="main" tabindex="-1"><slot /></main><Footer />
+    {import.meta.env.PROD && (
+      <script
+        is:inline
+        type="module"
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token":"35cdbb33846e48799c0bb481b3f6d668"}'
+      ></script>
+    )}
+  </body>
 </html>
