@@ -13,9 +13,9 @@
 <rect x="385.2" y="80.2" width="7.7" height="7.7" rx="1.1" fill="#1B5E7A" stroke="#FAF8F6" stroke-width="1.2"/>
 <text x="399" y="88" font-size="10.8" fill="#171616">商用 VLM API (14種・逐次)</text>
 <polygon points="569.0,77.5 563.0,89.1 575.0,89.1" fill="#2A7B6F" stroke="#FAF8F6" stroke-width="1.2"/>
-<text x="579" y="88" font-size="10.8" fill="#171616">日本語 OCR (A40)</text>
-<polygon points="705.0,78.0 711.0,84.0 705.0,90.0 699.0,84.0" fill="#C87D14" stroke="#FAF8F6" stroke-width="1.2"/>
-<text x="715" y="88" font-size="10.8" fill="#171616">他オープン OCR (A40/L40S)</text>
+<text x="579" y="88" font-size="10.8" fill="#171616">日本語 OCR (L40S)</text>
+<polygon points="709.0,78.0 715.0,84.0 709.0,90.0 703.0,84.0" fill="#C87D14" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="719" y="88" font-size="10.8" fill="#171616">他オープン OCR (L40S)</text>
 <line x1="880" y1="84" x2="902" y2="84" stroke="#CC1111" stroke-width="1.8" stroke-dasharray="5 3"/>
 <text x="908" y="88" font-size="10.8" font-weight="600" fill="#CC1111">パレート最適線</text>
 <line x1="78" y1="534.0" x2="998" y2="534.0" stroke="#D6D2D0" stroke-width="0.9"/>
@@ -86,36 +86,36 @@
 <text x="200.0" y="152.9" text-anchor="end" font-size="10.2" font-weight="500" fill="#171616">Mistral Large 4</text>
 <rect x="335.6" y="134.5" width="7.7" height="7.7" rx="1.1" fill="#1B5E7A" stroke="#FAF8F6" stroke-width="1.2"/>
 <text x="349.5" y="142.3" text-anchor="start" font-size="10.2" font-weight="500" fill="#171616">GPT-5.4 Nano</text>
-<polygon points="562.0,371.1 555.5,383.6 568.4,383.6" fill="#2A7B6F" stroke="#FAF8F6" stroke-width="1.2"/>
-<text x="572.0" y="372.1" text-anchor="start" font-size="10.2" font-weight="500" fill="#171616">YomiToku lite</text>
-<polygon points="538.9,368.6 532.5,381.0 545.3,381.0" fill="#2A7B6F" stroke="#FAF8F6" stroke-width="1.2"/>
-<text x="528.9" y="372.6" text-anchor="end" font-size="10.2" font-weight="500" fill="#171616">YomiToku std</text>
-<polygon points="559.9,368.4 553.5,380.9 566.3,380.9" fill="#2A7B6F" stroke="#FAF8F6" stroke-width="1.2"/>
-<text x="569.9" y="384.4" text-anchor="start" font-size="10.2" font-weight="500" fill="#171616">NDLOCR-Lite</text>
-<polygon points="535.9,339.0 529.5,351.5 542.4,351.5" fill="#2A7B6F" stroke="#FAF8F6" stroke-width="1.2"/>
-<text x="545.9" y="350.0" text-anchor="start" font-size="10.2" font-weight="500" fill="#171616">Hayai OCR v2.5</text>
-<polygon points="233.4,256.0 239.4,261.9 233.4,267.9 227.4,261.9" fill="#C87D14" stroke="#FAF8F6" stroke-width="1.2"/>
-<text x="243.4" y="265.9" text-anchor="start" font-size="10.2" font-weight="500" fill="#171616">HunyuanOCR-1.5</text>
+<polygon points="653.8,371.1 647.3,383.6 660.2,383.6" fill="#2A7B6F" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="663.8" y="374.1" text-anchor="start" font-size="10.2" font-weight="500" fill="#171616">YomiToku lite</text>
+<polygon points="633.1,368.6 626.7,381.0 639.6,381.0" fill="#2A7B6F" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="633.1" y="392.6" text-anchor="middle" font-size="10.2" font-weight="500" fill="#171616">YomiToku std</text>
+<polygon points="624.9,368.4 618.4,380.9 631.3,380.9" fill="#2A7B6F" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="614.9" y="373.4" text-anchor="end" font-size="10.2" font-weight="500" fill="#171616">NDLOCR-Lite</text>
+<polygon points="635.5,338.8 629.1,351.3 642.0,351.3" fill="#2A7B6F" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="645.5" y="349.8" text-anchor="start" font-size="10.2" font-weight="500" fill="#171616">Hayai OCR v2.5</text>
+<polygon points="199.0,215.7 205.0,221.7 199.0,227.6 193.0,221.7" fill="#C87D14" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="209.0" y="225.7" text-anchor="start" font-size="10.2" font-weight="500" fill="#171616">HunyuanOCR-1.5</text>
 <polygon points="529.5,248.0 535.5,254.0 529.5,259.9 523.5,254.0" fill="#C87D14" stroke="#FAF8F6" stroke-width="1.2"/>
 <text x="539.5" y="258.0" text-anchor="start" font-size="10.2" font-weight="500" fill="#171616">OvisOCR3</text>
-<polygon points="458.4,233.0 464.4,239.0 458.4,244.9 452.4,239.0" fill="#C87D14" stroke="#FAF8F6" stroke-width="1.2"/>
-<text x="468.4" y="243.0" text-anchor="start" font-size="10.2" font-weight="500" fill="#171616">Xiaomi-OCR-0</text>
-<polygon points="240.5,162.4 246.5,168.4 240.5,174.4 234.5,168.4" fill="#C87D14" stroke="#FAF8F6" stroke-width="1.2"/>
-<text x="230.5" y="172.4" text-anchor="end" font-size="10.2" font-weight="500" fill="#171616">GLM-OCR 0.9B</text>
-<polygon points="614.6,142.5 620.6,148.4 614.6,154.4 608.6,148.4" fill="#C87D14" stroke="#FAF8F6" stroke-width="1.2"/>
-<text x="624.6" y="152.4" text-anchor="start" font-size="10.2" font-weight="500" fill="#171616">PP-OCRv6</text>
-<polygon points="811.7,135.0 817.7,141.0 811.7,147.0 805.8,141.0" fill="#C87D14" stroke="#FAF8F6" stroke-width="1.2"/>
-<text x="801.7" y="145.0" text-anchor="end" font-size="10.2" font-weight="500" fill="#171616">Nemotron OCR V2</text>
-<polygon points="232.8,130.4 238.8,136.4 232.8,142.3 226.8,136.4" fill="#C87D14" stroke="#FAF8F6" stroke-width="1.2"/>
-<text x="222.8" y="131.4" text-anchor="end" font-size="10.2" font-weight="500" fill="#171616">olmOCR 2 7B</text>
+<polygon points="489.8,228.1 495.8,234.1 489.8,240.0 483.8,234.1" fill="#C87D14" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="499.8" y="238.1" text-anchor="start" font-size="10.2" font-weight="500" fill="#171616">Xiaomi-OCR-0</text>
+<polygon points="227.3,161.6 233.3,167.6 227.3,173.6 221.3,167.6" fill="#C87D14" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="217.3" y="171.6" text-anchor="end" font-size="10.2" font-weight="500" fill="#171616">GLM-OCR 0.9B</text>
+<polygon points="615.3,142.5 621.3,148.4 615.3,154.4 609.3,148.4" fill="#C87D14" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="625.3" y="152.4" text-anchor="start" font-size="10.2" font-weight="500" fill="#171616">PP-OCRv6</text>
+<polygon points="780.9,135.1 786.8,141.0 780.9,147.0 774.9,141.0" fill="#C87D14" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="770.9" y="145.0" text-anchor="end" font-size="10.2" font-weight="500" fill="#171616">Nemotron OCR V2</text>
+<polygon points="233.4,130.4 239.4,136.4 233.4,142.3 227.4,136.4" fill="#C87D14" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="223.4" y="131.4" text-anchor="end" font-size="10.2" font-weight="500" fill="#171616">olmOCR 2 7B</text>
 <circle cx="630.0" cy="441.1" r="7.6" fill="#CC1111" stroke="#FAF8F6" stroke-width="1.5"/>
 <text x="617.0" y="438.1" text-anchor="end" font-size="11.5" font-weight="700" fill="#CC1111">Orono Tiny (CPU / orono-order)</text>
 <text class="num" x="617.0" y="451.1" text-anchor="end" font-size="10" fill="#5E5B59">1.83 頁/秒・2.91%</text>
 <circle cx="892.1" cy="449.9" r="7.6" fill="#990D0D" stroke="#FAF8F6" stroke-width="1.5"/>
-<text x="879.1" y="434.9" text-anchor="end" font-size="11.5" font-weight="700" fill="#990D0D">Orono Tiny (GPU / orono-order)</text>
+<text x="879.1" y="434.9" text-anchor="end" font-size="11.5" font-weight="700" fill="#990D0D">Orono Tiny (L40S / orono-order)</text>
 <text class="num" x="879.1" y="447.9" text-anchor="end" font-size="10" fill="#5E5B59">17.9 頁/秒・2.63%</text>
 <circle cx="953.7" cy="414.3" r="7.6" fill="#990D0D" stroke="#FAF8F6" stroke-width="1.5"/>
-<text x="942.7" y="390.3" text-anchor="end" font-size="11.5" font-weight="700" fill="#990D0D">Orono Tiny (GPU / XY-cut)</text>
+<text x="942.7" y="390.3" text-anchor="end" font-size="11.5" font-weight="700" fill="#990D0D">Orono Tiny (L40S / NDL XY-cut)</text>
 <text class="num" x="942.7" y="403.3" text-anchor="end" font-size="10" fill="#5E5B59">30.6 頁/秒・3.96%</text>
-<text x="78" y="602" font-size="10" fill="#5E5B59">出典: VJRODa 61頁（開発比較セット・NFKC正規化＋空白除去・空応答/打切り除外なし）。破線は速度↑・CER↓のパレート最適線。API は逐次実測、他社 OCR は A40/L40S 実測。</text>
+<text x="78" y="602" font-size="10" fill="#5E5B59">出典: VJRODa 61頁（開発比較セット・NFKC正規化＋空白除去・空応答/打切り除外なし）。全ローカル OCR は同一 NVIDIA L40S 実測。API は逐次実測。破線はパレート最適線。</text>
 </svg>
