@@ -1,19 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="590" viewBox="0 0 1040 590" role="img" aria-label="Stockmark-OCRを含む3ベンチマーク比較（VJRODa・OmniDocBench-JASyn・JaWildText手書き）">
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="590" viewBox="0 0 1040 590" role="img" aria-label="3つの日本語OCRベンチマークにおける各モデルの比較（VJRODa・OmniDocBench-JASyn・JaWildText手書き）">
 <style>
   text { font-family: 'Figtree', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; }
   .num { font-variant-numeric: tabular-nums; }
 </style>
 <rect width="1040" height="590" fill="#FAF8F6"/>
-<text x="36" y="38" font-size="19" font-weight="700" fill="#171616">Stockmark-OCR（0.8B）等との 3 ベンチマーク比較 — 得意領域と弱点の境界</text>
-<text x="36" y="60" font-size="12.5" fill="#5E5B59">11.6M（47 MB）の Orono Tiny は縦書き活字に特化。表・数式・手書きは 0.8B 構造化 VLM が大きくリード</text>
+<text x="36" y="38" font-size="19" font-weight="700" fill="#171616">3つの日本語 OCR ベンチマークにおける各モデルの比較</text>
+<text x="36" y="60" font-size="12.5" fill="#5E5B59">縦書き活字（VJRODa）・文書構造化（OmniDocBench-JASyn）・手書き（JaWildText）の比較</text>
 <rect x="36" y="76" width="11" height="11" rx="2" fill="#CC1111"/>
 <text x="53" y="86" font-size="11" fill="#171616">Orono Tiny (11.6M / 47 MB)</text>
 <rect x="244" y="76" width="11" height="11" rx="2" fill="#1B5E7A"/>
-<text x="261" y="86" font-size="11" fill="#171616">Stockmark-OCR (0.8B / 記事公表値)</text>
-<rect x="488" y="76" width="11" height="11" rx="2" fill="#2A7B6F"/>
-<text x="505" y="86" font-size="11" fill="#171616">YomiToku 0.16.2 (記事公表値)</text>
-<rect x="706" y="76" width="11" height="11" rx="2" fill="#9C9793"/>
-<text x="723" y="86" font-size="11" fill="#171616">その他モデル (記事公表値)</text>
+<text x="261" y="86" font-size="11" fill="#171616">Stockmark-OCR (0.8B)</text>
+<rect x="428" y="76" width="11" height="11" rx="2" fill="#2A7B6F"/>
+<text x="445" y="86" font-size="11" fill="#171616">YomiToku 0.16.2</text>
+<rect x="586" y="76" width="11" height="11" rx="2" fill="#9C9793"/>
+<text x="603" y="86" font-size="11" fill="#171616">その他モデル（各公開報告値）</text>
 <rect x="36" y="106" width="308" height="430" rx="4" fill="#FFFFFF" stroke="#D6D2D0" stroke-width="1"/>
 <text x="48" y="128" font-size="12.2" font-weight="700" fill="#171616">A. VJRODa 縦書き活字（公式採点 CER ↓）</text>
 <text x="48" y="145" font-size="10.2" fill="#5E5B59">低いほど良い（Orono 78頁 / 他は記事 89頁）</text>
@@ -116,5 +116,5 @@
 <text x="814" y="501" text-anchor="end" font-size="10.5" font-weight="500" fill="#5E5B59">sarashina2.2-ocr</text>
 <rect x="822" y="489" width="64.0" height="16" rx="2" fill="#B5B0AC"/>
 <text class="num" x="892.0" y="501" font-size="10.5" font-weight="500" fill="#5E5B59">0.524</text>
-<text x="36" y="572" font-size="10" fill="#5E5B59">出典: Stockmark Tech Blog (2026-12-10) 公表値と Orono 内部計測 (* は旧候補計測; VJRODa は復元78頁 vs 記事89頁の参考比較)。Stockmark-OCR は速度・コスト未公表のため別図で比較。</text>
+<text x="36" y="572" font-size="10" fill="#5E5B59">出典: 各公開ベンチマーク報告（2026-12）および Orono 内部計測（* は旧候補計測; VJRODa は復元78頁 vs 公表89頁の参考比較）。</text>
 </svg>

@@ -45,11 +45,11 @@ Orono Tinyは推論ライブラリ（[GitHub: Mori-kamiyama/orono-ocr](https://g
 
 <br />
 
-本記事では記事では、**Orono Tinyの特長・工夫・他モデルとの比較・今後の Orono Large 計画**までを紹介させていただこうと思います。
+本記事では、**Orono Tinyの特徴・工夫・他モデルとの比較・今後の Orono Large 計画**までを紹介させていただこうと思います。
 
 ***
 
-## Orono Tinyの特長
+## Orono Tinyの特徴
 
 まずより詳しくざっくり特徴を説明すると
 
@@ -95,7 +95,7 @@ Orono Tiny では、アーキテクチャを **「行検出→ 文字認識→ �
 入力の stem を Depthwise Separable Conv＋BatchNorm＋ReLU に削ぎ落として CPU 計算量をゴリゴリ削りつつ、文字識別ヘッドには **64 次元の字形辞書（8,707 文字＋CTC blank）** を持たせています。\
 各時刻の特徴を字形空間に射影して辞書と内積を取り、中間層の予測を後段へ戻す **self-conditioning** で読み取りを安定させました。 字形の辞書を用いることで出力層の次元数を削減し小型化を図っています。\
 また、辞書を用いることで学習していない文字や、書体でも予測が安定化することも確認しています。\
-実データ 18,312 行（311,961 文字）の評価で単体 CER **1.165%**まで到達しました。
+実データ 18,312 行（311,961 文字）の評価で単体 CER \*\*1.165%\*\*まで到達しました。
 
 よりサイズの大きい21.66Mパラメーターの認識モデルも作成したのですが、教師モデルとして蒸留することに失敗してしまいました。
 
@@ -152,39 +152,42 @@ ONNX Runtimeの限界もあるため、さらに PyTorch / CUDA の超高速モ�
 
 主要モデルの抜粋テーブルが以下です。
 
-| モデル                     | 実行環境               | VJRODa 61頁 micro CER ↓ |          速度（頁/秒） ↑ |    コスト / 1,000頁 |
-| ----------------------- | ------------------ | ---------------------: | -----------------: | --------------: |
-| Orono Tiny（orono-order） | L40S GPU（batch 16） |                  2.63% |     17.9（暖機後 18.5） | $0.030（L40S 換算） |
-| Orono Tiny（orono-order） | Mac M2 CPU のみ      |                  2.91% |               1.83 |        $0（ローカル） |
-| Orono Tiny（NDL XY-cut）  | L40S GPU（batch 16） |                  3.96% | **30.6**（暖機後 32.1） | $0.018（L40S 換算） |
-| GPT-6.1 Terra           | 商用 API（逐次）         |              **1.51%** |              0.079 |           $6.52 |
-| Gemini 3.8 Flash        | 商用 API（逐次）         |                  2.98% |              0.054 |           $3.37 |
-| Qwen3.8 Omni Flash      | 商用 API（逐次）         |                  4.55% |              0.047 |           $0.95 |
-| YomiToku 0.15.0 lite    | A40 GPU（batch 1）   |                  6.00% |               1.01 |           $0.19 |
-| NDLOCR-Lite             | A40 GPU（batch 1）   |                  6.19% |               0.99 |           $0.19 |
-| Gemini 3.5 Flash-Lite   | 商用 API（逐次）         |                  6.86% |               0.23 |           $2.04 |
-| Hayai OCR v2.5          | A40 GPU（crop b64）  |                  8.68% |               0.81 |           $0.20 |
-| Claude Sonnet 5.5       | 商用 API（逐次）         |                 10.59% |               0.11 |          $15.50 |
-| Qwen3.8 Flash           | 商用 API（逐次）         |                 11.50% |              0.063 |           $0.64 |
-| GPT-6 Luna              | 商用 API（逐次）         |                 11.85% |              0.058 |           $1.24 |
-| GLM-5.3 Flash           | 商用 API（逐次）         |                 15.89% |              0.048 |           $0.87 |
-| HunyuanOCR-1.5          | A40 GPU（batch 1）   |                 22.82% |              0.058 |           $2.83 |
-| OvisOCR3                | L40S GPU（batch 1）  |                 25.01% |               0.76 |           $0.71 |
-| Xiaomi-OCR-0            | A40 GPU（batch 1）   |                 29.72% |               0.41 |           $0.40 |
-| GLM-OCR 0.9B            | A40 GPU（batch 1）   |                 66.88% |              0.062 |           $2.66 |
-| PP-OCRv6                | A40 GPU（batch 8）   |                 84.13% |               1.60 |           $0.10 |
-| Nemotron OCR V2         | A40 GPU（batch 1）   |                 91.63% |               8.90 |          $0.018 |
+| モデル                                | 実行環境           | VJRODa 61頁 micro CER ↓ |          速度（頁/秒） ↑ |    コスト / 1,000頁 |
+| ---------------------------------- | -------------- | ---------------------: | -----------------: | --------------: |
+| Orono Tiny turbo（orono-order / b16） | L40S GPU       |                  2.63% |     17.9（暖機後 18.5） | $0.030（L40S 換算） |
+| Orono Tiny turbo（orono-order / b1）  | L40S GPU       |                  2.62% |               12.5 | $0.043（L40S 換算） |
+| Orono Tiny（orono-order）            | Mac M2 CPU のみ  |                  2.91% |               1.83 |        $0（ローカル） |
+| Orono Tiny turbo（NDL XY-cut / b16）  | L40S GPU       |                  3.96% | **30.6**（暖機後 32.1） | $0.018（L40S 換算） |
+| Orono Tiny ONNX CUDA（NDL XY-cut / b16） | L40S GPU       |                  4.14% |               2.82 |  $0.19（L40S 換算） |
+| GPT-6.1 Terra                      | 商用 API（逐次）     |              **1.51%** |              0.079 |           $6.52 |
+| Gemini 3.8 Flash                   | 商用 API（逐次）     |                  2.98% |              0.054 |           $3.37 |
+| Qwen3.8 Omni Flash                 | 商用 API（逐次）     |                  4.55% |              0.047 |           $0.95 |
+| YomiToku 0.15.0 lite               | L40S GPU       |                  6.00% |               2.25 |           $0.24 |
+| YomiToku 0.15.0 standard           | L40S GPU       |                  6.18% |               1.88 |           $0.29 |
+| NDLOCR-Lite                        | L40S GPU       |                  6.19% |               1.75 |           $0.31 |
+| Gemini 3.5 Flash-Lite              | 商用 API（逐次）     |                  6.86% |               0.23 |           $2.04 |
+| Hayai OCR v2.5                     | L40S GPU       |                  8.70% |               1.92 |           $0.28 |
+| Claude Sonnet 5.5                  | 商用 API（逐次）     |                 10.59% |               0.11 |          $15.50 |
+| Qwen3.8 Flash                      | 商用 API（逐次）     |                 11.50% |              0.063 |           $0.64 |
+| GPT-6 Luna                         | 商用 API（逐次）     |                 11.85% |              0.058 |           $1.24 |
+| GLM-5.3 Flash                      | 商用 API（逐次）     |                 15.89% |              0.048 |           $0.87 |
+| OvisOCR3                           | L40S GPU       |                 25.01% |               0.76 |           $0.71 |
+| Xiaomi-OCR-0                       | L40S GPU       |                 31.44% |               0.54 |           $1.00 |
+| HunyuanOCR-1.5                     | L40S GPU       |                 36.26% |              0.043 |          $12.60 |
+| GLM-OCR 0.9B                       | L40S GPU       |                 67.48% |              0.055 |           $9.82 |
+| PP-OCRv6                           | L40S GPU       |                 84.14% |               1.61 |           $0.34 |
+| Nemotron OCR V2                    | L40S GPU       |                 91.61% |               6.80 |          $0.080 |
 
 *（※ここは正直に書いておきますが、VJRODa 61 頁は開発中の比較にも参照してきた評価セットです。*\
 なので、ある程度OronoはVJRODaにオーバーフィッティングしている可能性があります。）
 
-（*※API は concurrency=1 の実課金、ローカル OCR はクラウド GPU 稼働換算（A40 $0.59/h・L40S $1.95/h）です。手元 CPU で動かす場合は API/GPU 課金ゼロです。）*
+（*※API は concurrency=1 の実課金、ローカル OCR はすべて同一の NVIDIA L40S（$1.95/h）実測からの換算です。手元 CPU で動かす場合は API/GPU 課金ゼロです。）*
 
 <br />
 
-**全 27 モデルを並べたときに、速度でもコストでも `Orono Tiny` と `GPT-6.1 Terra` がきれいにパレート最適線を張っている**のがわかります。。
+**全 27 モデルを並べたときに、速度でもコストでも `Orono Tiny` と `GPT-6.1 Terra` がきれいにパレート最適線を張っている**のがわかります。
 
-クラウド GPU 換算でも **1,000 頁あたり 3 セント（約 4.5 円）**、しかも手元の Mac CPU 単体でも A40 GPU 上の既存日本語 OCR より速くて正確になりました。
+クラウド GPU 換算でも **1,000 頁あたり 3 セント（約 4.5 円）**、batch 1 でも 12.5 頁/秒（約 4.3 セント）で、手元の Mac CPU 単体でも L40S 上の NDLOCR-Lite（1.75 頁/秒）を上回る速度になりました。
 
 ### ② 他の日本語特化OCRモデルとの比較
 
@@ -192,7 +195,7 @@ ONNX Runtimeの限界もあるため、さらに PyTorch / CUDA の超高速モ�
 
 Orono Tinyでもどのくらいの性能になるのかほかのベンチマークの比較も掲示します。
 
-![Stockmark-OCR（0.8B）等との3ベンチマーク比較。A: VJRODa 縦書き活字 CER（参考比較）、B: OmniDocBench-JASyn 518頁 Overall、C: JaWildText 手書き 1,065枚。](/blog-images/orono-tiny-release/fig-05-benchmarks-vs-stockmark.svg)
+![3つの日本語OCRベンチマークにおける各モデルの比較。A: VJRODa 縦書き活字 CER（参考比較）、B: OmniDocBench-JASyn 518頁 Overall、C: JaWildText 手書き 1,065枚。](/blog-images/orono-tiny-release/fig-05-benchmarks-vs-stockmark.svg)
 
 | モデル                      |            パラメータ | VJRODa 公式採点 CER ↓ | JASyn 518頁 Overall ↑ | JASyn 本文 ED ↓ | JASyn 表 TEDS ↑ | JASyn 数式 CDM ↑ | JaWildText 手書き ↑ |
 | ------------------------ | ---------------: | ----------------: | -------------------: | ------------: | -------------: | -------------: | ---------------: |
