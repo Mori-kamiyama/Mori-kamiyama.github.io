@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="590" viewBox="0 0 1040 590" role="img" aria-label="Stockmark-OCRを含む3ベンチマーク比較（VJRODa・OmniDocBench-JASyn・JaWildText手書き）">
+<style>
+  text { font-family: 'Figtree', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; }
+  .num { font-variant-numeric: tabular-nums; }
+</style>
+<rect width="1040" height="590" fill="#FAF8F6"/>
+<text x="36" y="38" font-size="19" font-weight="700" fill="#171616">Stockmark-OCR（0.8B）等との 3 ベンチマーク比較 — 得意領域と弱点の境界</text>
+<text x="36" y="60" font-size="12.5" fill="#5E5B59">11.6M（47 MB）の Orono Tiny は縦書き活字に特化。表・数式・手書きは 0.8B 構造化 VLM が大きくリード</text>
+<rect x="36" y="76" width="11" height="11" rx="2" fill="#CC1111"/>
+<text x="53" y="86" font-size="11" fill="#171616">Orono Tiny (11.6M / 47 MB)</text>
+<rect x="244" y="76" width="11" height="11" rx="2" fill="#1B5E7A"/>
+<text x="261" y="86" font-size="11" fill="#171616">Stockmark-OCR (0.8B / 記事公表値)</text>
+<rect x="488" y="76" width="11" height="11" rx="2" fill="#2A7B6F"/>
+<text x="505" y="86" font-size="11" fill="#171616">YomiToku 0.16.2 (記事公表値)</text>
+<rect x="706" y="76" width="11" height="11" rx="2" fill="#9C9793"/>
+<text x="723" y="86" font-size="11" fill="#171616">その他モデル (記事公表値)</text>
+<rect x="36" y="106" width="308" height="430" rx="4" fill="#FFFFFF" stroke="#D6D2D0" stroke-width="1"/>
+<text x="48" y="128" font-size="12.2" font-weight="700" fill="#171616">A. VJRODa 縦書き活字（公式採点 CER ↓）</text>
+<text x="48" y="145" font-size="10.2" fill="#5E5B59">低いほど良い（Orono 78頁 / 他は記事 89頁）</text>
+<line x1="48" y1="154" x2="332" y2="154" stroke="#D6D2D0" stroke-width="0.7"/>
+<text x="154" y="186" text-anchor="end" font-size="10.5" font-weight="700" fill="#171616">Orono Tiny*</text>
+<rect x="162" y="174" width="20.5" height="16" rx="2" fill="#CC1111"/>
+<text class="num" x="188.5" y="186" font-size="10.5" font-weight="700" fill="#CC1111">3.03%</text>
+<text x="154" y="221" text-anchor="end" font-size="10.5" font-weight="500" fill="#5E5B59">gemini-3.5-flash</text>
+<rect x="162" y="209" width="38.4" height="16" rx="2" fill="#B5B0AC"/>
+<text class="num" x="206.4" y="221" font-size="10.5" font-weight="500" fill="#5E5B59">5.66%</text>
+<text x="154" y="256" text-anchor="end" font-size="10.5" font-weight="700" fill="#171616">Stockmark-OCR</text>
+<rect x="162" y="244" width="42.6" height="16" rx="2" fill="#1B5E7A"/>
+<text class="num" x="210.6" y="256" font-size="10.5" font-weight="700" fill="#1B5E7A">6.28%</text>
+<text x="154" y="291" text-anchor="end" font-size="10.5" font-weight="500" fill="#5E5B59">Qwen3.8-Flash-Next</text>
+<rect x="162" y="279" width="46.1" height="16" rx="2" fill="#B5B0AC"/>
+<text class="num" x="214.1" y="291" font-size="10.5" font-weight="500" fill="#5E5B59">6.80%</text>
+<text x="154" y="326" text-anchor="end" font-size="10.5" font-weight="600" fill="#171616">YomiToku 0.16.2</text>
+<rect x="162" y="314" width="48.5" height="16" rx="2" fill="#2A7B6F"/>
+<text class="num" x="216.5" y="326" font-size="10.5" font-weight="600" fill="#2A7B6F">7.15%</text>
+<text x="154" y="361" text-anchor="end" font-size="10.5" font-weight="500" fill="#5E5B59">gpt-6-luna</text>
+<rect x="162" y="349" width="53.8" height="16" rx="2" fill="#B5B0AC"/>
+<text class="num" x="221.8" y="361" font-size="10.5" font-weight="500" fill="#5E5B59">7.94%</text>
+<text x="154" y="396" text-anchor="end" font-size="10.5" font-weight="500" fill="#5E5B59">sarashina2.2-ocr</text>
+<rect x="162" y="384" width="58.5" height="16" rx="2" fill="#B5B0AC"/>
+<text class="num" x="226.5" y="396" font-size="10.5" font-weight="500" fill="#5E5B59">8.63%</text>
+<text x="154" y="431" text-anchor="end" font-size="10.5" font-weight="500" fill="#5E5B59">MistralOCR-4.1</text>
+<rect x="162" y="419" width="80.9" height="16" rx="2" fill="#B5B0AC"/>
+<text class="num" x="248.9" y="431" font-size="10.5" font-weight="500" fill="#5E5B59">11.93%</text>
+<text x="154" y="466" text-anchor="end" font-size="10.5" font-weight="500" fill="#5E5B59">PaddleOCR-VL-1.6</text>
+<rect x="162" y="454" width="88.2" height="16" rx="2" fill="#B5B0AC"/>
+<text class="num" x="256.2" y="466" font-size="10.5" font-weight="500" fill="#5E5B59">13.01%</text>
+<text x="154" y="501" text-anchor="end" font-size="10.5" font-weight="500" fill="#5E5B59">Xiaomi-OCR-0</text>
+<rect x="162" y="489" width="110.5" height="16" rx="2" fill="#B5B0AC"/>
+<text class="num" x="278.5" y="501" font-size="10.5" font-weight="500" fill="#5E5B59">16.31%</text>
+<rect x="366" y="106" width="308" height="430" rx="4" fill="#FFFFFF" stroke="#D6D2D0" stroke-width="1"/>
+<text x="378" y="128" font-size="12.2" font-weight="700" fill="#171616">B. JASyn 518頁（表・数式含む Overall ↑）</text>
+<text x="378" y="145" font-size="10.2" fill="#5E5B59">高いほど良い（Orono は表・数式復元なし）</text>
+<line x1="378" y1="154" x2="662" y2="154" stroke="#D6D2D0" stroke-width="0.7"/>
+<text x="484" y="186" text-anchor="end" font-size="10.5" font-weight="500" fill="#5E5B59">gemini-3.5-flash</text>
+<rect x="492" y="174" width="115.7" height="16" rx="2" fill="#B5B0AC"/>
+<text class="num" x="613.7" y="186" font-size="10.5" font-weight="500" fill="#5E5B59">94.8</text>
+<text x="484" y="221" text-anchor="end" font-size="10.5" font-weight="700" fill="#171616">Stockmark-OCR</text>
+<rect x="492" y="209" width="114.2" height="16" rx="2" fill="#1B5E7A"/>
+<text class="num" x="612.2" y="221" font-size="10.5" font-weight="700" fill="#1B5E7A">93.6</text>
+<text x="484" y="256" text-anchor="end" font-size="10.5" font-weight="500" fill="#5E5B59">MistralOCR-4.1</text>
+<rect x="492" y="244" width="113.5" height="16" rx="2" fill="#B5B0AC"/>
+<text class="num" x="611.5" y="256" font-size="10.5" font-weight="500" fill="#5E5B59">93.1</text>
+<text x="484" y="291" text-anchor="end" font-size="10.5" font-weight="500" fill="#5E5B59">MinerU2.5-Pro</text>
+<rect x="492" y="279" width="112.3" height="16" rx="2" fill="#B5B0AC"/>
+<text class="num" x="610.3" y="291" font-size="10.5" font-weight="500" fill="#5E5B59">92.1</text>
+<text x="484" y="326" text-anchor="end" font-size="10.5" font-weight="500" fill="#5E5B59">Qwen3.8-Flash-Next</text>
+<rect x="492" y="314" width="111.8" height="16" rx="2" fill="#B5B0AC"/>
+<text class="num" x="609.8" y="326" font-size="10.5" font-weight="500" fill="#5E5B59">91.6</text>
+<text x="484" y="361" text-anchor="end" font-size="10.5" font-weight="500" fill="#5E5B59">gpt-6-luna</text>
+<rect x="492" y="349" width="109.2" height="16" rx="2" fill="#B5B0AC"/>
+<text class="num" x="607.2" y="361" font-size="10.5" font-weight="500" fill="#5E5B59">89.5</text>
+<text x="484" y="396" text-anchor="end" font-size="10.5" font-weight="500" fill="#5E5B59">Xiaomi-OCR-0</text>
+<rect x="492" y="384" width="104.1" height="16" rx="2" fill="#B5B0AC"/>
+<text class="num" x="602.1" y="396" font-size="10.5" font-weight="500" fill="#5E5B59">85.3</text>
+<text x="484" y="431" text-anchor="end" font-size="10.5" font-weight="500" fill="#5E5B59">sarashina2.2-ocr</text>
+<rect x="492" y="419" width="98.8" height="16" rx="2" fill="#B5B0AC"/>
+<text class="num" x="596.8" y="431" font-size="10.5" font-weight="500" fill="#5E5B59">81.0</text>
+<text x="484" y="466" text-anchor="end" font-size="10.5" font-weight="600" fill="#171616">YomiToku 0.16.2</text>
+<rect x="492" y="454" width="61.7" height="16" rx="2" fill="#2A7B6F"/>
+<text class="num" x="559.7" y="466" font-size="10.5" font-weight="600" fill="#2A7B6F">50.6</text>
+<text x="484" y="501" text-anchor="end" font-size="10.5" font-weight="700" fill="#171616">Orono Tiny*</text>
+<rect x="492" y="489" width="41.0" height="16" rx="2" fill="#CC1111"/>
+<text class="num" x="539.0" y="501" font-size="10.5" font-weight="700" fill="#CC1111">33.6</text>
+<rect x="696" y="106" width="308" height="430" rx="4" fill="#FFFFFF" stroke="#D6D2D0" stroke-width="1"/>
+<text x="708" y="128" font-size="12.2" font-weight="700" fill="#171616">C. JaWildText 手書き 1,065枚（↑）</text>
+<text x="708" y="145" font-size="10.2" fill="#5E5B59">高いほど良い（max(0, 1−CER) 平均）</text>
+<line x1="708" y1="154" x2="992" y2="154" stroke="#D6D2D0" stroke-width="0.7"/>
+<text x="814" y="186" text-anchor="end" font-size="10.5" font-weight="500" fill="#5E5B59">Qwen3.8-Flash-Next</text>
+<rect x="822" y="174" width="117.8" height="16" rx="2" fill="#B5B0AC"/>
+<text class="num" x="945.8" y="186" font-size="10.5" font-weight="500" fill="#5E5B59">0.965</text>
+<text x="814" y="221" text-anchor="end" font-size="10.5" font-weight="500" fill="#5E5B59">gemini-3.5-flash</text>
+<rect x="822" y="209" width="112.0" height="16" rx="2" fill="#B5B0AC"/>
+<text class="num" x="940.0" y="221" font-size="10.5" font-weight="500" fill="#5E5B59">0.918</text>
+<text x="814" y="256" text-anchor="end" font-size="10.5" font-weight="600" fill="#171616">YomiToku 0.16.2</text>
+<rect x="822" y="244" width="110.6" height="16" rx="2" fill="#2A7B6F"/>
+<text class="num" x="938.6" y="256" font-size="10.5" font-weight="600" fill="#2A7B6F">0.907</text>
+<text x="814" y="291" text-anchor="end" font-size="10.5" font-weight="700" fill="#171616">Stockmark-OCR</text>
+<rect x="822" y="279" width="108.0" height="16" rx="2" fill="#1B5E7A"/>
+<text class="num" x="936.0" y="291" font-size="10.5" font-weight="700" fill="#1B5E7A">0.885</text>
+<text x="814" y="326" text-anchor="end" font-size="10.5" font-weight="500" fill="#5E5B59">Xiaomi-OCR-0</text>
+<rect x="822" y="314" width="103.8" height="16" rx="2" fill="#B5B0AC"/>
+<text class="num" x="931.8" y="326" font-size="10.5" font-weight="500" fill="#5E5B59">0.851</text>
+<text x="814" y="361" text-anchor="end" font-size="10.5" font-weight="500" fill="#5E5B59">PaddleOCR-VL-1.6</text>
+<rect x="822" y="349" width="101.5" height="16" rx="2" fill="#B5B0AC"/>
+<text class="num" x="929.5" y="361" font-size="10.5" font-weight="500" fill="#5E5B59">0.832</text>
+<text x="814" y="396" text-anchor="end" font-size="10.5" font-weight="500" fill="#5E5B59">MistralOCR-4.1</text>
+<rect x="822" y="384" width="99.1" height="16" rx="2" fill="#B5B0AC"/>
+<text class="num" x="927.1" y="396" font-size="10.5" font-weight="500" fill="#5E5B59">0.813</text>
+<text x="814" y="431" text-anchor="end" font-size="10.5" font-weight="500" fill="#5E5B59">gpt-6-luna</text>
+<rect x="822" y="419" width="89.9" height="16" rx="2" fill="#B5B0AC"/>
+<text class="num" x="917.9" y="431" font-size="10.5" font-weight="500" fill="#5E5B59">0.737</text>
+<text x="814" y="466" text-anchor="end" font-size="10.5" font-weight="700" fill="#171616">Orono Tiny*</text>
+<rect x="822" y="454" width="69.1" height="16" rx="2" fill="#CC1111"/>
+<text class="num" x="897.1" y="466" font-size="10.5" font-weight="700" fill="#CC1111">0.566</text>
+<text x="814" y="501" text-anchor="end" font-size="10.5" font-weight="500" fill="#5E5B59">sarashina2.2-ocr</text>
+<rect x="822" y="489" width="64.0" height="16" rx="2" fill="#B5B0AC"/>
+<text class="num" x="892.0" y="501" font-size="10.5" font-weight="500" fill="#5E5B59">0.524</text>
+<text x="36" y="572" font-size="10" fill="#5E5B59">出典: Stockmark Tech Blog (2026-12-10) 公表値と Orono 内部計測 (* は旧候補計測; VJRODa は復元78頁 vs 記事89頁の参考比較)。Stockmark-OCR は速度・コスト未公表のため別図で比較。</text>
+</svg>

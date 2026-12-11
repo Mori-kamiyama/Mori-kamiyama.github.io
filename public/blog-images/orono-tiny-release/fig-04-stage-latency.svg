@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-label="Mac M2 CPU 処理時間の段別内訳とパイプライン並列化の効果">
+<style>
+  text { font-family: 'Figtree', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; }
+  .num { font-variant-numeric: tabular-nums; }
+</style>
+<rect width="960" height="420" fill="#FAF8F6"/>
+<text x="36" y="38" font-size="19" font-weight="700" fill="#171616">Mac M2 CPU：段別処理時間とパイプライン並列化の効果</text>
+<text x="36" y="60" font-size="12.5" fill="#5E5B59">VJRODa 61頁 × 4周中央値（部分 INT8 + スピン待ち停止 + スレッド配分 3-3-2）</text>
+<text x="36" y="102" font-size="13" font-weight="700" fill="#171616">1. 1頁あたり段別処理時間（直列合計 1,195 ms）</text>
+<rect x="36.0" y="118" width="391.1" height="42" rx="2" fill="#CC1111"/>
+<text class="num" x="232.5" y="143" text-anchor="middle" font-size="12" font-weight="700" fill="#FAF8F6">行検出 (orono-det)  529 ms</text>
+<rect x="429.1" y="118" width="355.4" height="42" rx="2" fill="#1B5E7A"/>
+<text class="num" x="607.8" y="143" text-anchor="middle" font-size="12" font-weight="700" fill="#FAF8F6">行認識 (orono-rec)  481 ms</text>
+<rect x="786.5" y="118" width="135.5" height="42" rx="2" fill="#2A7B6F"/>
+<text x="855.3" y="135" text-anchor="middle" font-size="11" font-weight="700" fill="#FAF8F6">読み順 (orono-order)</text>
+<text class="num" x="855.3" y="151" text-anchor="middle" font-size="11" font-weight="700" fill="#FAF8F6">185 ms</text>
+<text class="num" x="36" y="182" font-size="11.5" fill="#5E5B59">直列換算 0.84 頁/秒 → 検出3・認識3・読み順2スレッドの並列パイプライン化により実効 1.83 頁/秒（547 ms/頁）</text>
+<text x="36" y="226" font-size="13" font-weight="700" fill="#171616">2. 最適化ステップ別の実効スループット（頁/秒 ↑ 高いほど速い）</text>
+<line x1="434.0" y1="242" x2="434.0" y2="356" stroke="#D6D2D0" stroke-width="0.6"/>
+<text class="num" x="434.0" y="374" text-anchor="middle" font-size="11" fill="#5E5B59">0.0</text>
+<line x1="538.0" y1="242" x2="538.0" y2="356" stroke="#D6D2D0" stroke-width="0.6"/>
+<text class="num" x="538.0" y="374" text-anchor="middle" font-size="11" fill="#5E5B59">0.5</text>
+<line x1="642.0" y1="242" x2="642.0" y2="356" stroke="#D6D2D0" stroke-width="0.6"/>
+<text class="num" x="642.0" y="374" text-anchor="middle" font-size="11" fill="#5E5B59">1.0</text>
+<line x1="746.0" y1="242" x2="746.0" y2="356" stroke="#D6D2D0" stroke-width="0.6"/>
+<text class="num" x="746.0" y="374" text-anchor="middle" font-size="11" fill="#5E5B59">1.5</text>
+<line x1="850.0" y1="242" x2="850.0" y2="356" stroke="#D6D2D0" stroke-width="0.6"/>
+<text class="num" x="850.0" y="374" text-anchor="middle" font-size="11" fill="#5E5B59">2.0</text>
+<text x="420" y="270" text-anchor="end" font-size="11.5" font-weight="500" fill="#171616">基準構成（検出 FP32 × 従来認識器 INT8 / pipe 2-4-2）</text>
+<rect x="434" y="252" width="259.2" height="26" rx="2" fill="#D6D2D0"/>
+<text class="num" x="703.2" y="270" font-size="12" font-weight="700" fill="#5E5B59">1.25 頁/秒</text>
+<text x="420" y="308" text-anchor="end" font-size="11.5" font-weight="500" fill="#171616">同モデル + スピン待ち停止・先読み・pipe 3-3-2</text>
+<rect x="434" y="290" width="311.0" height="26" rx="2" fill="#1B5E7A"/>
+<text class="num" x="755.0" y="308" font-size="12" font-weight="700" fill="#1B5E7A">1.50 頁/秒</text>
+<text x="420" y="346" text-anchor="end" font-size="11.5" font-weight="700" fill="#171616">Orono Tiny（orono-det 部分 INT8 × orono-rec INT8 / pipe 3-3-2）</text>
+<rect x="434" y="328" width="380.0" height="26" rx="2" fill="#CC1111"/>
+<text class="num" x="824.0" y="346" font-size="12" font-weight="700" fill="#CC1111">1.83 頁/秒</text>
+<text x="36" y="402" font-size="10.5" fill="#5E5B59">計測条件: Apple M2 CPU（GPU不使用）、ONNX Runtime nospin + OMP_WAIT_POLICY=PASSIVE、VJRODa 61頁連続処理の4周中央値。</text>
+</svg>

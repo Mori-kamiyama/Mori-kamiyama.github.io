@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="620" viewBox="0 0 1040 620" role="img" aria-label="VJRODa 61頁における全27モデルの処理速度と全文CERの比較（パレート最適線付き）">
+<style>
+  text { font-family: 'Figtree', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; }
+  .num { font-variant-numeric: tabular-nums; }
+</style>
+<rect width="1040" height="620" fill="#FAF8F6"/>
+<text x="78" y="38" font-size="19" font-weight="700" fill="#171616">VJRODa 61頁：処理速度（頁/秒 ↑）と全文 micro CER（% ↓）— 全27モデル比較</text>
+<text x="78" y="60" font-size="12.5" fill="#5E5B59">日本語縦横混在 58資料・62,775文字（両対数軸、右下ほど高速かつ高精度）</text>
+<circle cx="83.0" cy="84.0" r="5.2" fill="#CC1111" stroke="#FAF8F6" stroke-width="1.5"/>
+<text x="93" y="88" font-size="10.8" fill="#171616">Orono Tiny (CPU)</text>
+<circle cx="225.0" cy="84.0" r="5.2" fill="#990D0D" stroke="#FAF8F6" stroke-width="1.5"/>
+<text x="235" y="88" font-size="10.8" fill="#171616">Orono Tiny (L40S b16)</text>
+<rect x="385.2" y="80.2" width="7.7" height="7.7" rx="1.1" fill="#1B5E7A" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="399" y="88" font-size="10.8" fill="#171616">商用 VLM API (14種・逐次)</text>
+<polygon points="569.0,77.5 563.0,89.1 575.0,89.1" fill="#2A7B6F" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="579" y="88" font-size="10.8" fill="#171616">日本語 OCR (A40)</text>
+<polygon points="705.0,78.0 711.0,84.0 705.0,90.0 699.0,84.0" fill="#C87D14" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="715" y="88" font-size="10.8" fill="#171616">他オープン OCR (A40/L40S)</text>
+<line x1="880" y1="84" x2="902" y2="84" stroke="#CC1111" stroke-width="1.8" stroke-dasharray="5 3"/>
+<text x="908" y="88" font-size="10.8" font-weight="600" fill="#CC1111">パレート最適線</text>
+<line x1="78" y1="534.0" x2="998" y2="534.0" stroke="#D6D2D0" stroke-width="0.9"/>
+<text class="num" x="66" y="538.0" text-anchor="end" font-size="11" fill="#5E5B59">1%</text>
+<line x1="78" y1="473.7" x2="998" y2="473.7" stroke="#D6D2D0" stroke-width="0.6"/>
+<text class="num" x="66" y="477.7" text-anchor="end" font-size="11" fill="#5E5B59">2%</text>
+<line x1="78" y1="438.4" x2="998" y2="438.4" stroke="#D6D2D0" stroke-width="0.6"/>
+<text class="num" x="66" y="442.4" text-anchor="end" font-size="11" fill="#5E5B59">3%</text>
+<line x1="78" y1="394.0" x2="998" y2="394.0" stroke="#D6D2D0" stroke-width="0.6"/>
+<text class="num" x="66" y="398.0" text-anchor="end" font-size="11" fill="#5E5B59">5%</text>
+<line x1="78" y1="333.7" x2="998" y2="333.7" stroke="#D6D2D0" stroke-width="0.6"/>
+<text class="num" x="66" y="337.7" text-anchor="end" font-size="11" fill="#5E5B59">10%</text>
+<line x1="78" y1="273.4" x2="998" y2="273.4" stroke="#D6D2D0" stroke-width="0.6"/>
+<text class="num" x="66" y="277.4" text-anchor="end" font-size="11" fill="#5E5B59">20%</text>
+<line x1="78" y1="193.7" x2="998" y2="193.7" stroke="#D6D2D0" stroke-width="0.6"/>
+<text class="num" x="66" y="197.7" text-anchor="end" font-size="11" fill="#5E5B59">50%</text>
+<line x1="78" y1="133.4" x2="998" y2="133.4" stroke="#D6D2D0" stroke-width="0.6"/>
+<text class="num" x="66" y="137.4" text-anchor="end" font-size="11" fill="#5E5B59">100%</text>
+<line x1="78" y1="114" x2="78" y2="534" stroke="#D6D2D0" stroke-width="0.9"/>
+<line x1="111.1" y1="534" x2="111.1" y2="539" stroke="#D6D2D0" stroke-width="0.9"/>
+<text class="num" x="111.1" y="554" text-anchor="middle" font-size="11" fill="#5E5B59">0.02</text>
+<line x1="216.3" y1="534" x2="216.3" y2="539" stroke="#D6D2D0" stroke-width="0.9"/>
+<text class="num" x="216.3" y="554" text-anchor="middle" font-size="11" fill="#5E5B59">0.05</text>
+<line x1="296.0" y1="534" x2="296.0" y2="539" stroke="#D6D2D0" stroke-width="0.9"/>
+<text class="num" x="296.0" y="554" text-anchor="middle" font-size="11" fill="#5E5B59">0.1</text>
+<line x1="375.6" y1="534" x2="375.6" y2="539" stroke="#D6D2D0" stroke-width="0.9"/>
+<text class="num" x="375.6" y="554" text-anchor="middle" font-size="11" fill="#5E5B59">0.2</text>
+<line x1="480.9" y1="534" x2="480.9" y2="539" stroke="#D6D2D0" stroke-width="0.9"/>
+<text class="num" x="480.9" y="554" text-anchor="middle" font-size="11" fill="#5E5B59">0.5</text>
+<line x1="560.6" y1="534" x2="560.6" y2="539" stroke="#D6D2D0" stroke-width="0.9"/>
+<text class="num" x="560.6" y="554" text-anchor="middle" font-size="11" fill="#5E5B59">1</text>
+<line x1="640.2" y1="534" x2="640.2" y2="539" stroke="#D6D2D0" stroke-width="0.9"/>
+<text class="num" x="640.2" y="554" text-anchor="middle" font-size="11" fill="#5E5B59">2</text>
+<line x1="745.5" y1="534" x2="745.5" y2="539" stroke="#D6D2D0" stroke-width="0.9"/>
+<text class="num" x="745.5" y="554" text-anchor="middle" font-size="11" fill="#5E5B59">5</text>
+<line x1="825.2" y1="534" x2="825.2" y2="539" stroke="#D6D2D0" stroke-width="0.9"/>
+<text class="num" x="825.2" y="554" text-anchor="middle" font-size="11" fill="#5E5B59">10</text>
+<line x1="951.4" y1="534" x2="951.4" y2="539" stroke="#D6D2D0" stroke-width="0.9"/>
+<text class="num" x="951.4" y="554" text-anchor="middle" font-size="11" fill="#5E5B59">30</text>
+<text x="538.0" y="578" text-anchor="middle" font-size="12.5" font-weight="600" fill="#171616">処理速度（頁/秒・対数軸 ↑ 速いほど良い）</text>
+<text x="22" y="324.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#171616" transform="rotate(-90 22 324.0)">全文 micro CER（%・対数軸 ↓ 低いほど良い）</text>
+<polyline points="268.2,498.2 892.1,449.9 953.7,414.3" fill="none" stroke="#CC1111" stroke-width="1.8" stroke-dasharray="5 3" opacity="0.82"/>
+<rect x="264.3" y="494.3" width="7.7" height="7.7" rx="1.1" fill="#1B5E7A" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="258.2" y="502.2" text-anchor="end" font-size="10.2" font-weight="500" fill="#171616">GPT-6.1 Terra</text>
+<rect x="221.8" y="435.2" width="7.7" height="7.7" rx="1.1" fill="#1B5E7A" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="235.6" y="443.0" text-anchor="start" font-size="10.2" font-weight="500" fill="#171616">Gemini 3.8 Flash</text>
+<rect x="205.2" y="398.4" width="7.7" height="7.7" rx="1.1" fill="#1B5E7A" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="219.0" y="406.2" text-anchor="start" font-size="10.2" font-weight="500" fill="#171616">Qwen3.8 Omni Flash</text>
+<rect x="389.8" y="362.6" width="7.7" height="7.7" rx="1.1" fill="#1B5E7A" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="393.7" y="356.5" text-anchor="middle" font-size="10.2" font-weight="500" fill="#171616">Gemini 3.5 Flash-Lite</text>
+<rect x="300.7" y="324.9" width="7.7" height="7.7" rx="1.1" fill="#1B5E7A" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="314.5" y="329.7" text-anchor="start" font-size="10.2" font-weight="500" fill="#171616">Claude Sonnet 5.5</text>
+<rect x="239.4" y="317.7" width="7.7" height="7.7" rx="1.1" fill="#1B5E7A" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="253.3" y="317.5" text-anchor="start" font-size="10.2" font-weight="500" fill="#171616">Qwen3.8 Flash</text>
+<rect x="230.5" y="315.1" width="7.7" height="7.7" rx="1.1" fill="#1B5E7A" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="224.4" y="322.9" text-anchor="end" font-size="10.2" font-weight="500" fill="#171616">GPT-6 Luna</text>
+<rect x="104.9" y="301.9" width="7.7" height="7.7" rx="1.1" fill="#1B5E7A" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="118.7" y="309.8" text-anchor="start" font-size="10.2" font-weight="500" fill="#171616">Qwen3.8 27B</text>
+<rect x="243.0" y="291.1" width="7.7" height="7.7" rx="1.1" fill="#1B5E7A" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="256.8" y="304.9" text-anchor="start" font-size="10.2" font-weight="500" fill="#171616">Seed 2.0 Mini</text>
+<rect x="208.5" y="289.6" width="7.7" height="7.7" rx="1.1" fill="#1B5E7A" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="202.4" y="289.4" text-anchor="end" font-size="10.2" font-weight="500" fill="#171616">GLM-5.3 Flash</text>
+<rect x="279.7" y="168.0" width="7.7" height="7.7" rx="1.1" fill="#1B5E7A" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="293.5" y="178.8" text-anchor="start" font-size="10.2" font-weight="500" fill="#171616">Claude Haiku 5.5</text>
+<rect x="282.9" y="159.7" width="7.7" height="7.7" rx="1.1" fill="#1B5E7A" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="296.8" y="158.5" text-anchor="start" font-size="10.2" font-weight="500" fill="#171616">DeepSeek V4.1 Flash</text>
+<rect x="206.1" y="145.1" width="7.7" height="7.7" rx="1.1" fill="#1B5E7A" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="200.0" y="152.9" text-anchor="end" font-size="10.2" font-weight="500" fill="#171616">Mistral Large 4</text>
+<rect x="335.6" y="134.5" width="7.7" height="7.7" rx="1.1" fill="#1B5E7A" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="349.5" y="142.3" text-anchor="start" font-size="10.2" font-weight="500" fill="#171616">GPT-5.4 Nano</text>
+<polygon points="562.0,371.1 555.5,383.6 568.4,383.6" fill="#2A7B6F" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="572.0" y="372.1" text-anchor="start" font-size="10.2" font-weight="500" fill="#171616">YomiToku lite</text>
+<polygon points="538.9,368.6 532.5,381.0 545.3,381.0" fill="#2A7B6F" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="528.9" y="372.6" text-anchor="end" font-size="10.2" font-weight="500" fill="#171616">YomiToku std</text>
+<polygon points="559.9,368.4 553.5,380.9 566.3,380.9" fill="#2A7B6F" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="569.9" y="384.4" text-anchor="start" font-size="10.2" font-weight="500" fill="#171616">NDLOCR-Lite</text>
+<polygon points="535.9,339.0 529.5,351.5 542.4,351.5" fill="#2A7B6F" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="545.9" y="350.0" text-anchor="start" font-size="10.2" font-weight="500" fill="#171616">Hayai OCR v2.5</text>
+<polygon points="233.4,256.0 239.4,261.9 233.4,267.9 227.4,261.9" fill="#C87D14" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="243.4" y="265.9" text-anchor="start" font-size="10.2" font-weight="500" fill="#171616">HunyuanOCR-1.5</text>
+<polygon points="529.5,248.0 535.5,254.0 529.5,259.9 523.5,254.0" fill="#C87D14" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="539.5" y="258.0" text-anchor="start" font-size="10.2" font-weight="500" fill="#171616">OvisOCR3</text>
+<polygon points="458.4,233.0 464.4,239.0 458.4,244.9 452.4,239.0" fill="#C87D14" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="468.4" y="243.0" text-anchor="start" font-size="10.2" font-weight="500" fill="#171616">Xiaomi-OCR-0</text>
+<polygon points="240.5,162.4 246.5,168.4 240.5,174.4 234.5,168.4" fill="#C87D14" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="230.5" y="172.4" text-anchor="end" font-size="10.2" font-weight="500" fill="#171616">GLM-OCR 0.9B</text>
+<polygon points="614.6,142.5 620.6,148.4 614.6,154.4 608.6,148.4" fill="#C87D14" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="624.6" y="152.4" text-anchor="start" font-size="10.2" font-weight="500" fill="#171616">PP-OCRv6</text>
+<polygon points="811.7,135.0 817.7,141.0 811.7,147.0 805.8,141.0" fill="#C87D14" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="801.7" y="145.0" text-anchor="end" font-size="10.2" font-weight="500" fill="#171616">Nemotron OCR V2</text>
+<polygon points="232.8,130.4 238.8,136.4 232.8,142.3 226.8,136.4" fill="#C87D14" stroke="#FAF8F6" stroke-width="1.2"/>
+<text x="222.8" y="131.4" text-anchor="end" font-size="10.2" font-weight="500" fill="#171616">olmOCR 2 7B</text>
+<circle cx="630.0" cy="441.1" r="7.6" fill="#CC1111" stroke="#FAF8F6" stroke-width="1.5"/>
+<text x="617.0" y="438.1" text-anchor="end" font-size="11.5" font-weight="700" fill="#CC1111">Orono Tiny (CPU / orono-order)</text>
+<text class="num" x="617.0" y="451.1" text-anchor="end" font-size="10" fill="#5E5B59">1.83 頁/秒・2.91%</text>
+<circle cx="892.1" cy="449.9" r="7.6" fill="#990D0D" stroke="#FAF8F6" stroke-width="1.5"/>
+<text x="879.1" y="434.9" text-anchor="end" font-size="11.5" font-weight="700" fill="#990D0D">Orono Tiny (GPU / orono-order)</text>
+<text class="num" x="879.1" y="447.9" text-anchor="end" font-size="10" fill="#5E5B59">17.9 頁/秒・2.63%</text>
+<circle cx="953.7" cy="414.3" r="7.6" fill="#990D0D" stroke="#FAF8F6" stroke-width="1.5"/>
+<text x="942.7" y="390.3" text-anchor="end" font-size="11.5" font-weight="700" fill="#990D0D">Orono Tiny (GPU / XY-cut)</text>
+<text class="num" x="942.7" y="403.3" text-anchor="end" font-size="10" fill="#5E5B59">30.6 頁/秒・3.96%</text>
+<text x="78" y="602" font-size="10" fill="#5E5B59">出典: VJRODa 61頁（開発比較セット・NFKC正規化＋空白除去・空応答/打切り除外なし）。破線は速度↑・CER↓のパレート最適線。API は逐次実測、他社 OCR は A40/L40S 実測。</text>
+</svg>
