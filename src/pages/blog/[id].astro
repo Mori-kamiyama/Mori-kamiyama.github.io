@@ -1,4 +1,6 @@
 ---
+import 'katex/dist/katex.min.css';
+import '../../styles/blog-images.css';
 import Base from '../../layouts/Base.astro';
 import { defaults } from '../../lib/blog-typography';
 import BlogAuthorCard from '../../components/BlogAuthorCard.astro';
@@ -25,3 +27,11 @@ const { Content } = await render(post);
     <a class="text-link" href="/blog/">記事一覧に戻る</a>
   </article>
 </div></Base>
+<script>
+  import { renderDiagram } from '../../lib/blog-diagram.js';
+  for (const block of document.querySelectorAll('pre.blog-mermaid')) {
+    renderDiagram(block.textContent ?? '').then(image => block.replaceWith(image)).catch(() => {
+      // The original source remains visible if the diagram cannot be rendered.
+    });
+  }
+</script>

@@ -97,3 +97,15 @@ test('CLI sends a Markdown file and returns the committed URL', async t => {
   const {stdout}=await promisify(execFile)(process.execPath,['scripts/blog-publisher/post.mjs','new-post',file],{env:{...process.env,BLOG_PUBLISH_URL:url,BLOG_PUBLISH_TOKEN:token,BLOG_EXPECTED_SHA:''}});
   assert.equal(JSON.parse(stdout).url,'https://mori-kamiyama.github.io/blog/new-post/');
 });
+
+test('cover and gallery can share one upload, missing cover files are rejected', async () => {
+  const data = form(markdown.replace('title: Test', 'title: Test\ncover: chart.svg\ncoverAlt: 図')
+    .replace('![chart](chart.svg)', '<figure><img src="chart.svg" alt="図"></figure>'));
+  await assert.rejects(prepare(data), /Invalid blog cover/);
+  data.append('images', new Blob(['<svg/>']), 'chart.svg');
+  const { files } = await prepare(data);
+  const post = files[0].bytes.toString();
+  assert.ok(post.includes('cover: ' + files[1].url));
+  assert.ok(post.includes('src="' + files[1].url + '"'));
+  assert.ok(post.includes('coverAlt: 図'));
+});

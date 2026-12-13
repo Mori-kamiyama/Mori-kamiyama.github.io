@@ -55,6 +55,7 @@ function typeset(parent: DefaultTreeAdapterTypes.ParentNode, setter: Typesetter,
   });
   parent.childNodes = parent.childNodes.flatMap((node, index) => {
     if ('tagName' in node && node.namespaceURI === 'http://www.w3.org/1999/xhtml' && !protectedTags.has(node.tagName)) {
+      if (node.attrs.some(attr => attr.name === 'class' && attr.value.split(/\s+/).includes('katex'))) return [...gaps[index], node];
       if (node.tagName === 'strong' && nextStroke) {
         const seed = nextStroke();
         node.attrs.push({ name: 'data-stroke', value: String(seed) });

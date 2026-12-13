@@ -1,0 +1,9 @@
+figure.blog-images {
+  display: flex;
+  align-items: start;
+  gap: 12px;
+  margin-inline: auto;
+}
+figure.blog-images[data-align="left"] { margin-left: 0; }
+figure.blog-images[data-align="right"] { margin-right: 0; }
+figure.blog-images > img { min-width: 0; flex: 1 1 0; width: 0; height: auto; margin: 0; }

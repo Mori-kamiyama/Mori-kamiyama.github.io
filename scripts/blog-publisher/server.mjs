@@ -30,9 +30,10 @@ export async function prepare(form) {
   if (meta.date !== undefined && (typeof meta.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(meta.date) || !Number.isFinite(Date.parse(meta.date)) || new Date(meta.date).toISOString().slice(0,10) !== meta.date)) fail(400, 'date must be a valid YYYY-MM-DD');
   if (meta.featured !== undefined && typeof meta.featured !== 'boolean') fail(400, 'featured must be boolean');
   if (meta.draft !== undefined && typeof meta.draft !== 'boolean') fail(400, 'draft must be boolean');
+  if (meta.coverAlt !== undefined && typeof meta.coverAlt !== 'string') fail(400, 'coverAlt must be text');
   if (meta.ogTitle !== undefined && typeof meta.ogTitle !== 'string') fail(400, 'ogTitle must be text');
   if (meta.emphasisStyle !== undefined && !['plain', 'lavender', 'amber', 'mint', 'pencil'].includes(meta.emphasisStyle)) fail(400, 'Unknown emphasis style');
-  for (const k of Object.keys(meta)) if (!['title','description','date','featured','ogTitle','draft','emphasisStyle'].includes(k)) fail(400, `Unknown frontmatter field: ${k}`);
+  for (const k of Object.keys(meta)) if (!['title','description','date','featured','ogTitle','draft','emphasisStyle','cover','coverAlt'].includes(k)) fail(400, `Unknown frontmatter field: ${k}`);
   let body = match[2];
   const images = form.getAll('images');
   if (images.length > 20) fail(400, 'Maximum 20 images');
@@ -44,13 +45,15 @@ export async function prepare(form) {
     const bytes = Buffer.from(await image.arrayBuffer());
     const path = `public/blog-images/${slug}/${hash(bytes).slice(0,16)}-${image.name}`;
     const url = '/' + path.slice('public/'.length);
+    if (meta.cover === image.name) meta.cover = url;
     const escaped = image.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     // Rewrite ordinary Markdown destinations, reference definitions and HTML image src.
     body = body.replace(new RegExp(`(\\]\\(<?)(?:\\./|images/)?${escaped}(?=>?[)\\s])`, 'g'), (_, prefix) => prefix + url);
     body = body.replace(new RegExp(`(^\\s*\\[[^\\]]+\\]:\\s*<?)(?:\\./|images/)?${escaped}(?=>?(?:\\s|$))`, 'gm'), (_, prefix) => prefix + url);
     body = body.replace(new RegExp(`(\\bsrc=["'])(?:\\./|images/)?${escaped}(?=["'])`, 'g'), (_, prefix) => prefix + url);
-    assets.push({ path, bytes });
+    assets.push({ path, bytes, url });
   }
+  if (meta.cover !== undefined && (typeof meta.cover !== 'string' || !/^\/blog-images\/[a-zA-Z0-9_./%-]+$/.test(meta.cover) || meta.cover.includes('..'))) fail(400, 'Invalid blog cover');
   if (!body.trim()) fail(400, 'Article body is required');
   const expectedSha = form.get('expectedSha');
   if (expectedSha !== null && (typeof expectedSha !== 'string' || !/^[a-f0-9]{40}$/.test(expectedSha))) fail(400, 'expectedSha must be the current article blob SHA');
